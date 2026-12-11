@@ -30,8 +30,17 @@ async function mcSaveCloud(text,name){
  const result=mcCalculate(text);mcCloudSaving=true;
  $('mcSyncStatus').textContent='Guardando consolidado completo…';
  try{
-  const {error}=await db.from('rc_manager_csv').insert({csv_data:text,file_name:name,data_as_of:result.dataAsOf});
-  if(error)throw new Error('No se pudo guardar en Supabase. Verifica que el SQL 007 esté instalado.');
+  const {error}=await db.from('rc_manager_csv').upsert({
+  id:'00000000-0000-4000-8000-000000000001',
+  csv_data:text,
+  file_name:name,
+  data_as_of:result.dataAsOf,
+  created_at:new Date().toISOString()
+},{onConflict:'id'});
+  if(error){
+  console.error('Error guardando CSV:',error);
+  throw new Error('Error de Supabase: '+error.message);
+}
  }finally{mcCloudSaving=false;}
  await mcLoadCloud();
 }
@@ -41,7 +50,12 @@ async function mcLoadCloud(){
   const {data,error}=await db.from('rc_manager_csv').select('id,csv_data,file_name,data_as_of,created_at').order('data_as_of',{ascending:false}).order('created_at',{ascending:false}).limit(1).maybeSingle();
   if(error)throw new Error('No se pudo sincronizar Mi cuenta. Verifica el SQL 007 y tu conexión.');
   if(!data){$('mcSyncStatus').textContent='Sin consolidado guardado. Carga el archivo completo una vez.';return;}
-  if(mcCloudId!==data.id){mcProcessCSV(data.csv_data);lastConsolidatedCSV=data.csv_data;mcCloudId=data.id;}
+  const version=data.id+'|'+data.created_at;
+if(mcCloudId!==version){
+  mcProcessCSV(data.csv_data);
+  lastConsolidatedCSV=data.csv_data;
+  mcCloudId=version;
+}
   $('mcSyncStatus').textContent='Datos hasta '+new Date(data.data_as_of).toLocaleString('es-PA',{timeZone:'America/Panama'})+' · Guardado '+new Date(data.created_at).toLocaleString('es-PA',{timeZone:'America/Panama'});
  }catch(e){$('mcSyncStatus').textContent=e.message;}finally{mcCloudLoading=false;}
 }
