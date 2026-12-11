@@ -371,7 +371,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
  <div class="bind-grid"><label>Inversor<select id="bindCliente" onchange="rcSelectBrokerClient()"></select></label><label>InvestmentId<input id="bindInvestment" placeholder="ID del broker" autocomplete="off"/></label><button id="bindSave" class="btn-primary" onclick="bindBroker()">Guardar ID</button></div><p id="bindCurrent" class="request-note" role="status"></p></div></section>
 </div><div class="page active" id="page-dashboard">
         <div class="page-title">Dashboard</div>
-        <div class="page-sub">Panorama general del fondo</div>
+        <div class="page-sub">Panorama general del fondo</div><p id="dashCentralStatus" role="status" style="margin-bottom:16px;color:var(--muted)">Sincronizando historial central…</p>
 
         <!-- KEY METRICS -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px;">
@@ -451,7 +451,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
               onclick="$('mcFileInput').click()">
               <div style="font-size:32px;margin-bottom:8px;">📊</div>
               <div style="font-size:14px;font-weight:700;color:var(--warn);">Arrastra el CSV consolidado de Vantage</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="mcDropSub">Se actualiza automáticamente al subir reportes · o carga aquí el CSV</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="mcDropSub">Carga aquí CSV completos o parciales de Vantage</div>
             </div>
             <input type="file" id="mcFileInput" accept=".csv" style="display:none;" onchange="mcLoadFile(this.files)"/>
             <div id="mcFileStatus" style="margin-top:10px;font-size:12px;color:var(--muted);font-family:var(--mono);"></div>
@@ -549,7 +549,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
       <!-- REPORTES -->
       <div class="page" id="page-reportes">
         <div class="page-title">Reportes</div>
-        <div class="page-sub">Sube el CSV de Vantage para cada cliente</div>
+        <div class="page-sub">Reportes históricos. Importa nuevos CSV desde Mi Cuenta; publicación a clientes en pausa durante la migración.</div>
 
         <!-- BULK UPLOAD -->
         <div class="card" style="border-color:rgba(0,194,255,.25);background:linear-gradient(160deg,rgba(0,194,255,.05),#F1F4F8);">
@@ -772,6 +772,7 @@ function showPage(name, el){
   const selected=el||document.querySelector('.nav-item[data-page="'+name+'"]');
   if(selected) selected.classList.add('active');
   rcSetAdminMenu(false);
+  if(name==='dashboard') rcRefreshCentralDashboard();
   if(name==='micuenta'){if(lastConsolidatedCSV)mcProcessCSV(lastConsolidatedCSV);mcLoadCloud();}
 }
 
@@ -781,8 +782,8 @@ async function loadAll(){
   await loadClientes();
   await loadReportes();
   await loadIngresos();
-  updateDashboard();
   await mcLoadCloud();
+  await updateDashboard();
 }
 
 let contractReceipts=new Map(),contractReceiptsError=false,contractMailJobs=new Map();
@@ -824,41 +825,36 @@ async function updateDashboard(){
   var sub = $('statClientesSub');
   if(sub) sub.textContent = clientesCache.length===1?'Cuenta activa':'Cuentas activas';
 
-  // Fetch all reports to compute aggregate metrics
+  // Central history, loaded by admin-account.js. Never publish partial reports.
   var portfolio = [];
-  try{
-    const {data:reps} = await db.from('reportes').select('cliente_id,csv_data,created_at,mes').order('mes',{ascending:false});
-    if(reps && reps.length){
-      // Keep only latest report per client
-      var latest = {};
-      reps.forEach(function(r){ if(!latest[r.cliente_id]) latest[r.cliente_id]=r; });
-
-      Object.keys(latest).forEach(function(cid){
-        var rep = latest[cid];
-        var cl = clientesCache.find(function(x){return x.id===cid;});
-        if(!cl || !rep.csv_data) return;
-        try{
-          var rows = parseCSVdet(rep.csv_data);
-          var st = computeStatsdet(rows);
-          if(st && isFinite(st.equity)){
-            portfolio.push({
-              id: cid,
-              nombre: cl.nombre,
-              dep: st.dep||0,
-              equity: st.equity||0,
-              roi: st.roi||0,
-              pnl: (st.runP||0)+(st.runF||0),
-              months: st.me?st.me.length:0,
-              firstDate: st.firstDate
-            });
-          }
-        }catch(e){}
-      });
-
-      // Recent activity
-      renderRecentActivity(reps.slice(0,6));
+  try {
+    if (!lastConsolidatedCSV || !mcCloudId) throw new Error('Historial central no sincronizado');
+    const all = mcParseTransactions(lastConsolidatedCSV);
+    const groups = new Map();
+    for (const r of all) {
+      const id = String(r.investment_id || '').trim();
+      if (!id || normalize(r.investor_name) === normalize(MANAGER_CSV_NAME)) continue;
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push(r);
     }
-  }catch(e){ console.warn('updateDashboard:',e); }
+    const missing = [];
+    for (const cl of clientesCache) {
+      const id = String(cl.investment_id || '').trim();
+      if (!id || clientesCache.filter(c => String(c.investment_id || '').trim() === id).length !== 1 || !groups.has(id)) { missing.push(cl.nombre); continue; }
+      const source = groups.get(id);
+      const rows = parseCSVdet(mcBuildCSV(source));
+      if (rows.length !== source.length) throw new Error('Fechas inválidas en historial central');
+      const st = computeStatsdet(rows);
+      if (!st || !Number.isFinite(st.equity)) throw new Error('Cálculo inválido');
+      portfolio.push({id:cl.id,nombre:cl.nombre,dep:st.dep||0,equity:st.equity,roi:st.roi||0,pnl:(st.runP||0)+(st.runF||0),months:st.me?st.me.length:0,firstDate:st.firstDate});
+    }
+    $('dashCentralStatus').textContent = all.length.toLocaleString('es-PA')+' transacciones centrales · '+portfolio.length+' clientes vinculados'+(missing.length?' · Sin datos o vínculo único: '+missing.join(', '):'')+' · Validar balances con Vantage';
+    const {data:reps,error} = await db.from('reportes').select('cliente_id,created_at,mes').order('created_at',{ascending:false}).limit(6);
+    if (!error) renderRecentActivity(reps);
+  } catch(e) {
+    $('dashCentralStatus').textContent = 'Dashboard no actualizado: '+e.message;
+    return;
+  }
 
   // Aggregate metrics
   var totalAUM = portfolio.reduce(function(a,p){return a+p.equity;},0);
@@ -1433,100 +1429,8 @@ function normalize(str){
 }
 
 async function subirReporte(){
-  const clienteId = $('repCliente').value;
-  // Auto-detect period from CSV filename or use current month
-  const now = new Date();
-  const mes = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-  const fileInput = $('repCSV');
-  const file      = fileInput.files && fileInput.files[0];
-  const btn       = $('btnSubirReporte');
-  const status    = $('uploadStatus');
-
-  if(!clienteId){ toast('Selecciona un cliente','bad'); return; }
-
-  if(!file){ toast('Selecciona un archivo CSV','bad'); return; }
-
-  btn.innerHTML='<span class="spinner"></span> Verificando...'; btn.disabled=true;
-  status.textContent='Leyendo archivo...';
-  $('uploadProgress').style.display='block';
-  $('uploadFill').style.width='20%';
-
-  try {
-    var text = await new Promise(function(res,rej){
-      var r=new FileReader();
-      r.onload=function(ev){res(ev.target.result);};
-      r.onerror=function(){rej(new Error('Error leyendo archivo'));};
-      r.readAsText(file);
-    });
-    $('uploadFill').style.width='40%';
-
-    // ── VALIDACIÓN: verificar que el CSV pertenece al cliente seleccionado ──
-    const investorInFile = extractInvestorFromCSV(text);
-    const clienteSeleccionado = clientesCache.find(c => c.id === clienteId);
-
-    if(investorInFile && clienteSeleccionado){
-      const nombreArchivo = normalize(investorInFile);
-      const nombreCliente = normalize(clienteSeleccionado.nombre);
-
-      // Check if names share at least one significant word (handles partial matches)
-      const wordsArchivo  = nombreArchivo.split(' ').filter(w => w.length > 2);
-      const wordsCliente  = nombreCliente.split(' ').filter(w => w.length > 2);
-      const coincide = wordsCliente.some(w => wordsArchivo.includes(w));
-
-      if(!coincide){
-        // Show warning modal instead of toast
-        $('uploadFill').style.width='0%';
-        $('uploadProgress').style.display='none';
-        btn.innerHTML='⬆️ Subir reporte'; btn.disabled=false;
-        status.textContent='';
-
-        const confirmar = confirm(
-          `⚠️ ADVERTENCIA — Archivo incorrecto\n\n` +
-          `Cliente seleccionado: ${clienteSeleccionado.nombre}\n` +
-          `Inversor en el archivo: ${investorInFile}\n\n` +
-          `Este historial de transacciones pertenece a otro cliente.\n\n` +
-          `¿Estás seguro que quieres subir este archivo de todas formas?`
-        );
-        if(!confirmar) return;
-
-        // If admin confirms anyway, restart upload
-        btn.innerHTML='<span class="spinner"></span> Subiendo...'; btn.disabled=true;
-        $('uploadProgress').style.display='block';
-        $('uploadFill').style.width='40%';
-      } else {
-        status.textContent='✅ Archivo verificado — pertenece a '+clienteSeleccionado.nombre;
-      }
-    }
-
-    $('uploadFill').style.width='70%';
-    status.textContent='Guardando en base de datos...';
-
-    const {error} = await db.from('reportes').upsert(
-      {cliente_id:clienteId, mes, csv_data:text},
-      {onConflict:'cliente_id,mes'}
-    );
-
-    $('uploadFill').style.width='100%';
-
-    if(error){ toast('Error guardando: '+error.message,'bad'); return; }
-
-    const cliente = clientesCache.find(c=>c.id===clienteId);
-    toast(`Reporte de ${cliente?.nombre||''} guardado para ${mes}`);
-    // Re-process Mi Cuenta if we have cached data
-    if(lastConsolidatedCSV) mcProcessCSV(lastConsolidatedCSV);
-    fileInput.value='';
-    $('repCliente').value='';
-
-    await loadReportes();
-    updateDashboard();
-
-  } catch(err){
-    toast('Error leyendo archivo: '+err.message,'bad');
-  } finally {
-    btn.innerHTML='⬆️ Subir reporte'; btn.disabled=false;
-    status.textContent='';
-    setTimeout(()=>{ $('uploadProgress').style.display='none'; $('uploadFill').style.width='0%'; },1000);
-  }
+  toast('Importa el CSV desde Mi Cuenta. Publicación de reportes en pausa hasta conciliar los balances.','bad');
+  showPage('micuenta');
 }
 
 // ── ELIMINAR REPORTE ─────────────────────────────────────────────
@@ -1726,29 +1630,8 @@ function renderBulkList(){
 }
 
 async function uploadAllBulk(){
-  var toUpload=bulkFiles.filter(function(b){return b.clienteId&&b.status==='pending';});
-  if(!toUpload.length){toast('Sin archivos listos para subir','bad');return;}
-  const targets=toUpload.map(b=>b.clienteId+'|'+b.mes); if(new Set(targets).size!==targets.length){toast('Hay varias cuentas para un mismo cliente y mes. Revisa el vínculo antes de subir.','bad');return;}
-  var btn=$('btnBulkUpload');
-  btn.innerHTML='<span class="spinner"></span> Subiendo...'; btn.disabled=true;
-  var ok=0,fail=0;
-  for(var i=0;i<toUpload.length;i++){
-    var bf=toUpload[i];
-    try{
-      var {error}=await db.from('reportes').upsert(
-        {cliente_id:bf.clienteId,mes:bf.mes,csv_data:bf.text},
-        {onConflict:'cliente_id,mes'}
-      );
-      if(error){bf.status='error';fail++;}else{bf.status='ok';ok++;}
-    }catch(ex){bf.status='error';fail++;}
-    renderBulkList();
-  }
-  btn.innerHTML='⬆️ Subir todos'; btn.disabled=false;
-  var sinAsignar=bulkFiles.filter(b=>!b.clienteId).length;
-  toast(ok+' reportes guardados'+(fail?' · '+fail+' errores':'')+(sinAsignar?' · '+sinAsignar+' sin asignar (no guardados)':''),fail?'bad':undefined);
-  await loadReportes(); updateDashboard(); await loadClientes();
-  // Auto-feed Mi Cuenta from the same CSV data
-  await autoFeedMiCuenta();
+  toast('Importa el CSV desde Mi Cuenta. Publicación de reportes en pausa hasta conciliar los balances.','bad');
+  showPage('micuenta');
 }
 
 function clearBulk(){
@@ -1834,7 +1717,8 @@ function mcLoadFile(fileList){
     try{
       var text=ev.target.result;
       await mcSaveCloud(text,file.name);
-      $('mcFileStatus').textContent='✅ '+file.name+' cargado correctamente';
+      await updateDashboard();
+      $('mcFileStatus').textContent='✅ '+file.name+' importado; verifica la sincronización';
       $('mcFileInput').value='';
     }catch(err){
       $('mcFileStatus').textContent='❌ Error: '+err.message;
@@ -2338,5 +2222,14 @@ function drawDetChart(stats){
  </div>
  <iframe id="replicaFrame" title="Dashboard del inversor en solo lectura" src="about:blank" style="display:block;width:100%;height:calc(100% - 64px);border:0;" sandbox="allow-scripts allow-same-origin" referrerpolicy="same-origin"></iframe>
 </div>
-<script src="admin-account.js?v=20261003-sync1"></script></body>
+<script src="admin-account.js?v=20261211-central2"></script><script>
+async function rcRefreshCentralDashboard(){
+ if(mcCloudLoading || mcCloudSaving) return;
+ await mcLoadCloud();
+ await updateDashboard();
+}
+setInterval(()=>{
+ if(!document.hidden && $('appScreen').style.display==='block' && $('page-dashboard').classList.contains('active')) rcRefreshCentralDashboard();
+},30000);
+</script></body>
 </html>
