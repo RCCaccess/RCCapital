@@ -383,10 +383,10 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
           <div style="background:#fff;border:1px solid #D6DDE6;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(20,22,27,.07);">
             <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">Capital Depositado</div>
             <div id="statDeposited" style="font-size:24px;font-weight:700;color:#0E1620;font-family:var(--mono);">—</div>
-            <div style="font-size:11px;color:#5A6675;margin-top:4px;">Suma de depósitos</div>
+            <div style="font-size:11px;color:#5A6675;margin-top:4px;">Depósitos históricos brutos</div>
           </div>
           <div style="background:#fff;border:1px solid #D6DDE6;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(20,22,27,.07);">
-            <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">P&L Agregado</div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">Trading P&L</div>
             <div id="statPnL" style="font-size:24px;font-weight:700;font-family:var(--mono);">—</div>
             <div id="statPnLPct" style="font-size:11px;color:#5A6675;margin-top:4px;">—</div>
           </div>
@@ -397,6 +397,10 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
           </div>
         </div>
 
+<div class="stats-row"><div class="stat-box"><div class="sl">Retiros históricos</div><div class="sv" id="statWithdrawals">—</div><div style="font-size:11px;color:var(--muted)">Retiros de inversionistas</div></div>
+<div class="stat-box"><div class="sl">Comisiones generadas</div><div class="sv" id="statFees">—</div><div style="font-size:11px;color:var(--muted)">Comisiones históricas de inversores</div></div>
+<div class="stat-box"><div class="sl">P&L neto</div><div class="sv" id="statNetPnL">—</div><div style="font-size:11px;color:var(--muted)">Resultado después de comisiones</div></div>
+</div>
         <!-- CHARTS ROW -->
         <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:20px;" id="dashChartsRow">
           <!-- AUM per client bar chart -->
@@ -827,6 +831,7 @@ async function updateDashboard(){
 
   // Central history, loaded by admin-account.js. Never publish partial reports.
   var portfolio = [];
+  var gross=0, withdrawals=0, trading=0, fees=0, pending=0;
   try {
     if (!lastConsolidatedCSV || !mcCloudId) throw new Error('Historial central no sincronizado');
     const all = mcParseTransactions(lastConsolidatedCSV);
@@ -834,13 +839,22 @@ async function updateDashboard(){
     for (const r of all) {
       const id = String(r.investment_id || '').trim();
       if (!id || normalize(r.investor_name) === normalize(MANAGER_CSV_NAME)) continue;
+      if (r.currency && r.currency !== 'USD') throw new Error('Moneda no USD en historial');
+      const reason = String(r.reason).toLowerCase().trim();
+      const amount = parseNumA(r.amount);
+      if (reason === 'deposit') gross += amount;
+      else if (reason === 'withdrawal') withdrawals -= amount;
+      else if (reason === 'traderesults') trading += parseNumA(r.amount_profit);
+      else if (['depositfee','managementfee','performancefee'].includes(reason)) fees -= amount;
+      else throw new Error('Tipo de transacción no conciliado: '+r.reason);
       if (!groups.has(id)) groups.set(id, []);
       groups.get(id).push(r);
     }
     const missing = [];
     for (const cl of clientesCache) {
       const id = String(cl.investment_id || '').trim();
-      if (!id || clientesCache.filter(c => String(c.investment_id || '').trim() === id).length !== 1 || !groups.has(id)) { missing.push(cl.nombre); continue; }
+      if (!id) { pending++; continue; }
+      if (clientesCache.filter(c => String(c.investment_id || '').trim() === id).length !== 1 || !groups.has(id)) { missing.push(cl.nombre); continue; }
       const source = groups.get(id);
       const rows = parseCSVdet(mcBuildCSV(source));
       if (rows.length !== source.length) throw new Error('Fechas inválidas en historial central');
@@ -848,7 +862,7 @@ async function updateDashboard(){
       if (!st || !Number.isFinite(st.equity)) throw new Error('Cálculo inválido');
       portfolio.push({id:cl.id,nombre:cl.nombre,dep:st.dep||0,equity:st.equity,roi:st.roi||0,pnl:(st.runP||0)+(st.runF||0),months:st.me?st.me.length:0,firstDate:st.firstDate});
     }
-    $('dashCentralStatus').textContent = all.length.toLocaleString('es-PA')+' transacciones centrales · '+portfolio.length+' clientes vinculados'+(missing.length?' · Sin datos o vínculo único: '+missing.join(', '):'')+' · Validar balances con Vantage';
+    $('dashCentralStatus').textContent = all.length.toLocaleString('es-PA')+' transacciones centrales · '+portfolio.length+' clientes vinculados · '+pending+' pendientes de activación'+(missing.length?' · Sin datos o vínculo único: '+missing.join(', '):'')+' · Validar balances con Vantage';
     const {data:reps,error} = await db.from('reportes').select('cliente_id,created_at,mes').order('created_at',{ascending:false}).limit(6);
     if (!error) renderRecentActivity(reps);
   } catch(e) {
@@ -857,30 +871,23 @@ async function updateDashboard(){
   }
 
   // Aggregate metrics
-  var totalAUM = portfolio.reduce(function(a,p){return a+p.equity;},0);
-  var totalDep = portfolio.reduce(function(a,p){return a+p.dep;},0);
-  var totalPnL = totalAUM - totalDep;
-  var aggROI = totalDep>0 ? (totalPnL/totalDep*100) : 0;
-
-  var fmtUSD = function(n){
-  return (isFinite(n)?n:0).toLocaleString('en-US',{
-    style:'currency',
-    currency:'USD',
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-  });
-};
-
-  if($('statAUM')) $('statAUM').textContent = fmtUSD(totalAUM);
-  if($('statDeposited')) $('statDeposited').textContent = fmtUSD(totalDep);
-  if($('statPnL')){
-    $('statPnL').textContent = (totalPnL>=0?'+':'')+fmtUSD(totalPnL);
-    $('statPnL').style.color = totalPnL>=0?'#0B8A6B':'#C8483C';
-  }
-  if($('statPnLPct')){
-    $('statPnLPct').textContent = (aggROI>=0?'+':'')+aggROI.toFixed(2)+'% agregado';
-    $('statPnLPct').style.color = aggROI>=0?'#0B8A6B':'#C8483C';
-  }
+  var totalAUM = gross - withdrawals + trading - fees;
+  var net = trading - fees;
+  var fmtUSD = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+  $('statAUM').textContent = fmtUSD(totalAUM);
+  $('statDeposited').textContent = fmtUSD(gross);
+  $('statPnL').textContent = (trading>=0?'+':'')+fmtUSD(trading);
+  $('statPnL').style.color = trading>=0?'#0B8A6B':'#C8483C';
+  $('statPnLPct').textContent = 'Resultado bruto histórico';
+  $('statWithdrawals').textContent = fmtUSD(withdrawals);
+  $('statFees').textContent = fmtUSD(fees);
+  $('statNetPnL').textContent = (net>=0?'+':'')+fmtUSD(net);
+  $('statNetPnL').style.color = net>=0?'#0B8A6B':'#C8483C';
+  $('statClientes').textContent = portfolio.length;
+  $('statClientesSub').textContent = clientesCache.length+' registrados · '+pending+' pendientes';
+  const linkedAUM=portfolio.reduce((a,p)=>a+p.equity,0);
+  if(Math.abs(totalAUM-linkedAUM)>0.01) $('dashCentralStatus').textContent += ' · Saldo fuera de cartera vinculada: '+fmtUSD(totalAUM-linkedAUM);
+  for(const cl of clientesCache) loadClientData(cl,cl.id.replace(/[^a-zA-Z0-9_-]/g,''));
 
   // Draw charts
   drawAUMChart(portfolio);
@@ -1143,13 +1150,14 @@ function renderClientesTable(){
 // Load client financial data from their report
 async function loadClientData(cl, safeId){
   try{
-    const {data} = await db.from('reportes').select('csv_data,created_at,mes').eq('cliente_id',cl.id).order('mes',{ascending:false}).limit(1);
-    if(!data||!data.length) return;
-    const rep = data[0];
-    if(!rep.csv_data) return;
-    const rows = parseCSVdet ? parseCSVdet(rep.csv_data) : [];
-    if(!rows.length) return;
-    const stats = computeStatsdet ? computeStatsdet(rows) : null;
+    if(!lastConsolidatedCSV || !mcCloudId || !cl.investment_id) return;
+    const id=String(cl.investment_id).trim();
+    if(clientesCache.filter(c=>String(c.investment_id||'').trim()===id).length!==1) return;
+    const source=mcParseTransactions(lastConsolidatedCSV).filter(r=>String(r.investment_id||'').trim()===id && normalize(r.investor_name)!==normalize(MANAGER_CSV_NAME));
+    if(!source.length) return;
+    const rows=parseCSVdet(mcBuildCSV(source));
+    if(rows.length!==source.length) throw new Error('Historial inválido');
+    const stats=computeStatsdet(rows);
     if(!stats) return;
     const fmtUSD = n => (isFinite(n)?n:0).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2});
     const isPos = stats.roi >= 0;
