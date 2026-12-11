@@ -532,7 +532,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
       <div class="page" id="page-reportes">
         <div class="page-title">Reportes</div>
         <div class="page-sub">Importa un CSV consolidado de Vantage para actualizar todos los portales.</div>
-<div style="margin:12px 0;"><button class="btn" onclick="mcLoadCloud()">Actualizar desde Supabase</button><div id="mcSyncStatus" role="status" style="font-size:12px;color:var(--muted);margin-top:10px;"></div></div>        <!-- Upload consolidated CSV -->
+<div style="margin:12px 0;"><div class="card" id="mcHistoryPanel" style="padding:20px;">Consultando historial central…</div><div id="mcSyncStatus" role="status" style="font-size:12px;color:var(--muted);margin-top:10px;"></div></div>        <!-- Upload consolidated CSV -->
         <div class="card" id="mcUploadCard" style="border-color:rgba(245,166,35,.2);background:linear-gradient(160deg,rgba(245,166,35,.04),#F1F4F8);">
           <div class="card-hd">
             <h3>📤 Cargar CSV consolidado</h3>
@@ -547,7 +547,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
               onclick="$('mcFileInput').click()">
               <div style="font-size:32px;margin-bottom:8px;">📊</div>
               <div style="font-size:14px;font-weight:700;color:var(--warn);">Arrastra el CSV consolidado de Vantage</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="mcDropSub">Carga aquí CSV completos o parciales de Vantage</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="mcDropSub">Selecciona un CSV consolidado por rango de fechas (menos de 10,000 movimientos)</div>
             </div>
             <input type="file" id="mcFileInput" accept=".csv" style="display:none;" onchange="mcLoadFile(this.files)"/>
             <div id="mcFileStatus" style="margin-top:10px;font-size:12px;color:var(--muted);font-family:var(--mono);"></div>
@@ -617,7 +617,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
           </div>
         </div>
 </div>
-        <div class="card">
+        <div class="card" hidden style="display:none!important">
           <div class="card-hd"><h3>Historial de reportes anteriores</h3></div>
           <div class="card-bd" style="padding:0;">
             <div class="tbl-wrap">
@@ -888,7 +888,7 @@ async function updateDashboard(){
   $('statClientesSub').textContent = clientesCache.length+' registrados · '+pending+' pendientes';
   const linkedAUM=portfolio.reduce((a,p)=>a+p.equity,0);
   if(Math.abs(totalAUM-linkedAUM)>0.01) $('dashCentralStatus').textContent += ' · Saldo fuera de cartera vinculada: '+fmtUSD(totalAUM-linkedAUM);
-  for(const cl of clientesCache) loadClientData(cl,cl.id.replace(/[^a-zA-Z0-9_-]/g,''));
+  for(const cl of clientesCache) loadClientData(cl,cl.id.replace(/-/g,''));
 
   // Draw charts
   drawAUMChart(portfolio);
@@ -1733,10 +1733,10 @@ function mcLoadFile(fileList){
   reader.onload=async function(ev){
     try{
       var text=ev.target.result;
-      await mcSaveCloud(text,file.name);
+      const receipt=await mcSaveCloud(text,file.name);
       await updateDashboard();
       await loadClientes();
-      $('mcFileStatus').textContent='✅ '+file.name+' importado; verifica la sincronización';
+      $('mcFileStatus').textContent='Importación guardada: '+receipt.total+' recibidas · '+receipt.inserted+' nuevas · '+(receipt.total-receipt.inserted)+' existentes'+(receipt.synced?' · Historial actualizado':' · Sincronización pendiente; se reintentará');
       $('mcFileInput').value='';
     }catch(err){
       $('mcFileStatus').textContent='❌ Error: '+err.message;
@@ -2241,7 +2241,49 @@ function drawDetChart(stats){
  </div>
  <iframe id="replicaFrame" title="Dashboard del inversor en solo lectura" src="about:blank" style="display:block;width:100%;height:calc(100% - 64px);border:0;" sandbox="allow-scripts allow-same-origin" referrerpolicy="same-origin"></iframe>
 </div>
-<script src="admin-account.js?v=20261211-central2"></script><script>
+<script src="admin-account.js?v=20261211-reportes3"></script><script>
+
+// Reportes: panel independiente del complemento anterior.
+let rcHistoryBusy=false;
+async function rcHistoryRefresh(){
+ if(rcHistoryBusy || mcCloudSaving || mcCloudLoading || document.hidden || $('appScreen').style.display!=='block')return;
+ rcHistoryBusy=true;
+ const panel=$('mcHistoryPanel');
+ try{
+ const [n,a,b]=await Promise.all([
+ db.from('rc_manager_transactions').select('transaction_id',{count:'exact',head:true}),
+ db.from('rc_manager_transactions').select('transaction_time').order('transaction_time',{ascending:true}).limit(1),
+ db.from('rc_manager_transactions').select('transaction_time').order('transaction_time',{ascending:false}).limit(1)]);
+ if(n.error||a.error||b.error)throw n.error||a.error||b.error;
+ if(!n.count){panel.textContent='Sin transacciones almacenadas.';return;}
+ const first=a.data[0].transaction_time,last=b.data[0].transaction_time;
+ const date=v=>new Date(v.slice(0,10)+'T00:00:00Z').toLocaleDateString('es-PA',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+ const next=new Date(last.slice(0,10)+'T00:00:00Z');next.setUTCDate(next.getUTCDate()-1);
+ const fields=[['Transacciones almacenadas',n.count.toLocaleString('en-US')],['Inicio del historial',date(first)],['Última transacción registrada',date(last)+' · '+last.slice(11,19)],['Descargar próximo CSV desde',date(next.toISOString())]];
+ panel.replaceChildren();
+ const heading=document.createElement('h3');heading.textContent='Historial central · Vantage';heading.style.marginBottom='18px';panel.append(heading);
+ const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px';
+ fields.forEach(([k,v])=>{const cell=document.createElement('div'),label=document.createElement('div'),value=document.createElement('div');label.textContent=k;label.style.cssText='font-size:12px;color:var(--muted)';value.textContent=v;value.style.cssText='font-size:19px;font-weight:700;margin-top:5px';cell.append(label,value);grid.append(cell);});panel.append(grid);
+ const note=document.createElement('div');note.style.cssText='margin-top:18px;font-size:12px;color:var(--muted)';note.textContent='Hora original del CSV. Exporta desde la fecha recomendada hasta hoy, incluyendo un día de margen. Los IDs existentes se omiten.';panel.append(note);
+ }catch(e){panel.textContent='No se pudo verificar el historial central. Se reintentará automáticamente.';console.error(e);}finally{rcHistoryBusy=false;}
+}
+// Evitar que el complemento anterior reemplace el panel.
+if(typeof mcUpdateHistoryPanel==='function')mcUpdateHistoryPanel=rcHistoryRefresh;
+const rcLoadBase=mcLoadCloud;
+mcLoadCloud=async function(){await rcLoadBase();await rcHistoryRefresh();};
+mcSaveCloud=async function(text,name){
+ if(mcCloudSaving||mcCloudLoading)throw new Error('Hay una sincronización en curso. Intenta nuevamente.');
+ const rows=mcParseTransactions(text);
+ if(rows.length>=10000)throw new Error('Posible límite de Vantage: exporta un rango más corto (menos de 10,000 movimientos).');
+ mcCloudSaving=true;let inserted=0,processed=0;
+ try{
+ for(let i=0;i<rows.length;i+=500){const batch=rows.slice(i,i+500);const {data,error}=await db.from('rc_manager_transactions').upsert(batch,{onConflict:'transaction_id',ignoreDuplicates:true}).select('transaction_id');if(error)throw error;inserted+=(data||[]).length;processed+=batch.length;$('mcSyncStatus').textContent='Procesadas '+processed+' de '+rows.length+' · Nuevas: '+inserted;}
+ }catch(e){throw new Error('Importación interrumpida tras '+processed+' filas confirmadas. Puedes repetir el CSV sin duplicar IDs. '+e.message);}
+ finally{mcCloudSaving=false;mcCloudId=null;}
+ await mcLoadCloud();return {total:rows.length,inserted,synced:mcCloudId!==null};
+};
+setInterval(rcHistoryRefresh,30000);
+
 async function rcRefreshCentralDashboard(){
  if(mcCloudLoading || mcCloudSaving) return;
  await mcLoadCloud();
