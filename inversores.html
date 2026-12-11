@@ -2589,39 +2589,40 @@ async function cargarReporte(cli, actualizar=false){
     if(!rcAdminPreview&&!(await rcOnboarding(cli, db)))return;
     reporteAutorizado=true;
   }
-  const {data, error} = await db.from('reportes')
-    .select('csv_data,mes,created_at')
-    .eq('cliente_id', cli.id)
-    .order('mes', {ascending:false})
-    .limit(1);
+  const {data, error} = await db.rpc('rc_investor_history', {p_cliente_id:String(cli.id)});
   if(cliente !== cli || !reporteAutorizado)return;
-  if(error) throw new Error('No pudimos conectar con tus datos');
-
-  if(actualizar && data?.[0]?.csv_data === reporteCargado)return;
-  if(actualizar && reporteVacio && data?.[0]?.csv_data){location.reload();return;}
-  if(!data || !data.length || !data[0].csv_data){
+  if(error) throw new Error('No pudimos conectar con tus datos: '+error.message);
+  if(!Array.isArray(data)) throw new Error('Respuesta de historial inválida');
+  const version=JSON.stringify(data);
+  if(actualizar && version === reporteCargado)return;
+  if(actualizar && reporteVacio && data.length){location.reload();return;}
+  if(!data.length){
+    if(actualizar && !reporteVacio){location.reload();return;}
     reporteVacio=true;
-    reporteCargado=null;
+    reporteCargado=version;
     verApp();
     $('#hdrName').textContent = String(cli.nombre).split(/\s+/)[0];
     $('#hdrAv').textContent = iniciales(cli.nombre);
     $('#menuName').textContent = cli.nombre;
     $('#menuSub').textContent = 'Partner';
     document.querySelector('main.shell').innerHTML =
-      '<div class="empty-state"><h3>Tu journey empieza pronto</h3>'+
-      '<p>Todavía no hay movimientos cargados en tu cuenta.<br/>En cuanto tu gestor suba el primer reporte, verás aquí la evolución de tu capital.</p></div>';
+      '<div class="empty-state"><h3>Tu journey empieza pronto</h3><p>Todavía no hay movimientos disponibles en tu cuenta.</p></div>';
     document.querySelector('.dock').style.display = 'none';
     rcReadOnlyUI();
     return;
   }
-
-  const rows = parseCSV(data[0].csv_data);
+  const rows = data.map(r=>{
+    const time=parseDateAny(r.time);
+    const amount=Number(r.amount), amountProfit=Number(r.amountProfit);
+    if(!time || !Number.isFinite(amount) || !Number.isFinite(amountProfit) || r.currency!=='USD' || !/^(deposit|depositfee|withdrawal|traderesults|managementfee|performancefee)$/i.test(r.reason)) throw new Error('Movimiento no válido en el historial');
+    return {time,reason:r.reason,amount,amountProfit};
+  });
   if(!rows.length) throw new Error('Tu reporte no tiene movimientos');
   S = computeStats(rows);
   await rcLoadGoal(cli);
   if(cliente!==cli)return;
   D = construirModelo(S, cli);
-  reporteCargado=data[0].csv_data;
+  reporteCargado=version;
   reporteVacio=false;
   verApp();
   pintarTodo();
