@@ -438,31 +438,9 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
       <!-- MI CUENTA -->
       <div class="page" id="page-micuenta">
         <div class="page-title">Mi Cuenta</div>
-        <div class="page-sub">Tus comisiones y retiros como gestor — desde el CSV consolidado</div>
+        <div class="page-sub">Tus comisiones y retiros como gestor — historial central</div>
 
-        <!-- Upload consolidated CSV -->
-        <div class="card" id="mcUploadCard" style="border-color:rgba(245,166,35,.2);background:linear-gradient(160deg,rgba(245,166,35,.04),#F1F4F8);">
-          <div class="card-hd">
-            <h3>📤 Cargar CSV consolidado</h3>
-            <span style="font-size:11px;color:var(--muted);">Mismo archivo que descargas de Vantage</span>
-          </div>
-          <div class="card-bd">
-            <div id="mcDropZone"
-              style="border:2px dashed rgba(245,166,35,.3);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(245,166,35,.04);"
-              ondragover="event.preventDefault();this.style.borderColor='var(--warn)';this.style.background='rgba(245,166,35,.1)';"
-              ondragleave="this.style.borderColor='rgba(245,166,35,.3)';this.style.background='rgba(245,166,35,.04)';"
-              ondrop="mcHandleDrop(event)"
-              onclick="$('mcFileInput').click()">
-              <div style="font-size:32px;margin-bottom:8px;">📊</div>
-              <div style="font-size:14px;font-weight:700;color:var(--warn);">Arrastra el CSV consolidado de Vantage</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="mcDropSub">Carga aquí CSV completos o parciales de Vantage</div>
-            </div>
-            <input type="file" id="mcFileInput" accept=".csv" style="display:none;" onchange="mcLoadFile(this.files)"/>
-            <div id="mcFileStatus" style="margin-top:10px;font-size:12px;color:var(--muted);font-family:var(--mono);"></div>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:12px;align-items:center;margin:12px 0;"><button class="btn" onclick="mcLoadCloud()">Actualizar desde Supabase</button><span id="mcSyncStatus" role="status" style="font-size:12px;color:var(--muted);"></span></div><p id="mcMethod" style="font-size:13px;line-height:1.6;color:var(--muted);"></p>
+        <p style="margin:12px 0;color:var(--muted);">Los datos se actualizan desde Reportes. <button class="btn" onclick="showPage('reportes')">Ir a Reportes</button></p><p id="mcMethod" style="font-size:13px;line-height:1.6;color:var(--muted);"></p>
         <!-- KPIs gestor -->
         <div id="mcStats" style="display:none;">
           <div class="stats-row" style="grid-template-columns:repeat(4,1fr);">
@@ -553,9 +531,30 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
       <!-- REPORTES -->
       <div class="page" id="page-reportes">
         <div class="page-title">Reportes</div>
-        <div class="page-sub">Reportes históricos. Importa nuevos CSV desde Mi Cuenta; publicación a clientes en pausa durante la migración.</div>
+        <div class="page-sub">Importa un CSV consolidado de Vantage para actualizar todos los portales.</div>
+<div style="margin:12px 0;"><button class="btn" onclick="mcLoadCloud()">Actualizar desde Supabase</button><div id="mcSyncStatus" role="status" style="font-size:12px;color:var(--muted);margin-top:10px;"></div></div>        <!-- Upload consolidated CSV -->
+        <div class="card" id="mcUploadCard" style="border-color:rgba(245,166,35,.2);background:linear-gradient(160deg,rgba(245,166,35,.04),#F1F4F8);">
+          <div class="card-hd">
+            <h3>📤 Cargar CSV consolidado</h3>
+            <span style="font-size:11px;color:var(--muted);">Mismo archivo que descargas de Vantage</span>
+          </div>
+          <div class="card-bd">
+            <div id="mcDropZone"
+              style="border:2px dashed rgba(245,166,35,.3);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(245,166,35,.04);"
+              ondragover="event.preventDefault();this.style.borderColor='var(--warn)';this.style.background='rgba(245,166,35,.1)';"
+              ondragleave="this.style.borderColor='rgba(245,166,35,.3)';this.style.background='rgba(245,166,35,.04)';"
+              ondrop="mcHandleDrop(event)"
+              onclick="$('mcFileInput').click()">
+              <div style="font-size:32px;margin-bottom:8px;">📊</div>
+              <div style="font-size:14px;font-weight:700;color:var(--warn);">Arrastra el CSV consolidado de Vantage</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="mcDropSub">Carga aquí CSV completos o parciales de Vantage</div>
+            </div>
+            <input type="file" id="mcFileInput" accept=".csv" style="display:none;" onchange="mcLoadFile(this.files)"/>
+            <div id="mcFileStatus" style="margin-top:10px;font-size:12px;color:var(--muted);font-family:var(--mono);"></div>
+          </div>
+        </div>
 
-        <!-- BULK UPLOAD -->
+<div hidden style="display:none!important">        <!-- BULK UPLOAD -->
         <div class="card" style="border-color:rgba(0,194,255,.25);background:linear-gradient(160deg,rgba(0,194,255,.05),#F1F4F8);">
           <div class="card-hd">
             <h3>⚡ Actualización masiva</h3>
@@ -617,8 +616,9 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
             </div>
           </div>
         </div>
+</div>
         <div class="card">
-          <div class="card-hd"><h3>Historial de reportes subidos</h3></div>
+          <div class="card-hd"><h3>Historial de reportes anteriores</h3></div>
           <div class="card-bd" style="padding:0;">
             <div class="tbl-wrap">
               <table>
@@ -777,6 +777,7 @@ function showPage(name, el){
   if(selected) selected.classList.add('active');
   rcSetAdminMenu(false);
   if(name==='dashboard') rcRefreshCentralDashboard();
+  if(name==='reportes') mcLoadCloud();
   if(name==='micuenta'){if(lastConsolidatedCSV)mcProcessCSV(lastConsolidatedCSV);mcLoadCloud();}
 }
 
@@ -1444,8 +1445,8 @@ function normalize(str){
 }
 
 async function subirReporte(){
-  toast('Importa el CSV desde Mi Cuenta. Publicación de reportes en pausa hasta conciliar los balances.','bad');
-  showPage('micuenta');
+  toast('Usa la carga consolidada de Reportes.','bad');
+  showPage('reportes');
 }
 
 // ── ELIMINAR REPORTE ─────────────────────────────────────────────
@@ -1645,8 +1646,8 @@ function renderBulkList(){
 }
 
 async function uploadAllBulk(){
-  toast('Importa el CSV desde Mi Cuenta. Publicación de reportes en pausa hasta conciliar los balances.','bad');
-  showPage('micuenta');
+  toast('Usa la carga consolidada de Reportes.','bad');
+  showPage('reportes');
 }
 
 function clearBulk(){
@@ -1708,7 +1709,7 @@ async function autoFeedMiCuenta(){
  if(!mcSourceFiles.length)return;
  try{
   const headers=mcSourceFiles.map(f=>f.text.split(/\r?\n/)[0]);
-  if(!headers.every(h=>h===headers[0]))throw new Error('Los CSV tienen columnas distintas. Carga un consolidado completo en Mi cuenta.');
+  if(!headers.every(h=>h===headers[0]))throw new Error('Los CSV tienen columnas distintas. Carga un consolidado completo en Reportes.');
   const full=headers[0]+'\n'+mcSourceFiles.map(f=>f.text.split(/\r?\n/).slice(1).filter(l=>l.trim()).join('\n')).join('\n');
   await mcSaveCloud(full,mcSourceFiles.map(f=>f.name).join(', '));
   toast('Mi cuenta guardada y sincronizada');
@@ -1724,6 +1725,7 @@ function mcHandleDrop(e){
 
 function mcLoadFile(fileList){
   if(!fileList||!fileList.length) return;
+  if(mcCloudSaving || mcCloudLoading){$('mcFileStatus').textContent='Espera a que termine la sincronización e intenta nuevamente.';$('mcFileInput').value='';return;}
   var file=fileList[0];
   if(!file) return;
   $('mcFileStatus').textContent='⏳ Analizando...';
@@ -1733,10 +1735,12 @@ function mcLoadFile(fileList){
       var text=ev.target.result;
       await mcSaveCloud(text,file.name);
       await updateDashboard();
+      await loadClientes();
       $('mcFileStatus').textContent='✅ '+file.name+' importado; verifica la sincronización';
       $('mcFileInput').value='';
     }catch(err){
       $('mcFileStatus').textContent='❌ Error: '+err.message;
+      $('mcFileInput').value='';
     }
   };
   reader.onerror=function(){
