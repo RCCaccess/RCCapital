@@ -862,7 +862,14 @@ async function updateDashboard(){
   var totalPnL = totalAUM - totalDep;
   var aggROI = totalDep>0 ? (totalPnL/totalDep*100) : 0;
 
-  var fmtUSD = function(n){return (isFinite(n)?n:0).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});};
+  var fmtUSD = function(n){
+  return (isFinite(n)?n:0).toLocaleString('en-US',{
+    style:'currency',
+    currency:'USD',
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+};
 
   if($('statAUM')) $('statAUM').textContent = fmtUSD(totalAUM);
   if($('statDeposited')) $('statDeposited').textContent = fmtUSD(totalDep);
