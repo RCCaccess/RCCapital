@@ -341,6 +341,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
         <button class="nav-item" data-page="reportes" onclick="showPage('reportes',this)">
           <span class="icon">📁</span><span class="nav-label"> Reportes</span>
         </button>
+        <button class="nav-item" data-page="comunicados" onclick="showPage('comunicados',this)"><span class="icon">📢</span><span class="nav-label"> Comunicados</span></button>
         <button class="nav-item" data-page="micuenta" onclick="showPage('micuenta',this)">
           <span class="icon">💰</span><span class="nav-label"> Mi Cuenta</span>
         </button>
@@ -436,7 +437,16 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
       </div>
 
       <!-- MI CUENTA -->
-      <div class="page" id="page-micuenta">
+      <div class="page" id="page-comunicados">
+<h2>Comunicados</h2><p style="margin:8px 0 20px">Mensajes para todos los inversionistas registrados.</p>
+<div class="card" style="padding:20px;max-width:850px">
+<form id="rcNewsForm" style="display:grid;gap:12px">
+<label for="rcNewsTitle">Título</label><input id="rcNewsTitle" required maxlength="120" style="padding:12px;border:1px solid #aab9c8;border-radius:8px;font:inherit;width:100%">
+<label for="rcNewsBody">Mensaje</label><textarea id="rcNewsBody" required maxlength="4000" rows="7" style="padding:12px;border:1px solid #aab9c8;border-radius:8px;font:inherit;width:100%;resize:vertical"></textarea>
+<button type="submit" id="rcNewsSubmit" style="background:#194873;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer">Publicar comunicado</button></form>
+<p id="rcNewsStatus" role="status" style="margin-top:12px"></p></div>
+<h3 style="margin:24px 0 12px">Historial de comunicados</h3><div id="rcNewsList"></div></div>
+<div class="page" id="page-micuenta">
         <div class="page-title">Mi Cuenta</div>
         <div class="page-sub">Tus comisiones y retiros como gestor — historial central</div>
 
@@ -767,7 +777,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth>768)rcSetAdminMenu(fa
 
 // ── NAVIGATION ────────────────────────────────────────────────────
 function showPage(name, el){
-  var titles={dashboard:'Dashboard',ingresos:'Solicitudes',clientes:'Clientes',reportes:'Reportes',micuenta:'Mi Cuenta'};
+  var titles={dashboard:'Dashboard',ingresos:'Solicitudes',clientes:'Clientes',reportes:'Reportes',micuenta:'Mi Cuenta',comunicados:'Comunicados'};
   var tb=document.getElementById('topBarTitle');
   if(tb) tb.textContent=titles[name]||name;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -778,6 +788,7 @@ function showPage(name, el){
   rcSetAdminMenu(false);
   if(name==='dashboard') rcRefreshCentralDashboard();
   if(name==='reportes') mcLoadCloud();
+  if(name==='comunicados') rcLoadNews();
   if(name==='micuenta'){if(lastConsolidatedCSV)mcProcessCSV(lastConsolidatedCSV);mcLoadCloud();}
 }
 
@@ -2293,5 +2304,16 @@ async function rcRefreshCentralDashboard(){
 setInterval(()=>{
  if(!document.hidden && $('appScreen').style.display==='block' && $('page-dashboard').classList.contains('active')) rcRefreshCentralDashboard();
 },30000);
+
+function rcNewsDate(v){return new Date(v).toLocaleString('es-PA',{timeZone:'America/Panama',dateStyle:'medium',timeStyle:'short'});}
+async function rcLoadNews(){
+ const list=document.getElementById('rcNewsList'); list.textContent='Cargando…';
+ try{const {data,error}=await db.from('rc_announcements').select('id,title,body,published_at,is_published').order('published_at',{ascending:false}).limit(100);if(error)throw error;
+ list.replaceChildren(); if(!data.length)list.textContent='Todavía no hay comunicados.';
+ for(const r of data){const card=document.createElement('div');card.className='card';card.style.cssText='padding:18px;margin-bottom:12px;overflow-wrap:anywhere';
+ const h=document.createElement('h3');h.textContent=r.title;const body=document.createElement('p');body.textContent=r.body;body.style.whiteSpace='pre-wrap';body.style.margin='10px 0';const date=document.createElement('p');date.textContent=rcNewsDate(r.published_at)+' · '+(r.is_published?'Publicado':'Retirado');
+ const btn=document.createElement('button');btn.type='button';btn.textContent=r.is_published?'Retirar comunicado':'Volver a publicar';btn.style.cssText='margin-top:12px;padding:8px;cursor:pointer';btn.onclick=async()=>{if(!confirm('¿Confirmas el cambio de visibilidad?'))return;btn.disabled=true;try{const {error}=await db.from('rc_announcements').update({is_published:!r.is_published}).eq('id',r.id).select('id').single();if(error)throw error;await rcLoadNews();}catch(e){document.getElementById('rcNewsStatus').textContent=e.message;btn.disabled=false;}};card.append(h,body,date,btn);list.append(card);}
+ }catch(e){list.textContent='No se pudieron cargar los comunicados: '+e.message;}}
+document.getElementById('rcNewsForm').addEventListener('submit',async e=>{e.preventDefault();const t=document.getElementById('rcNewsTitle'),b=document.getElementById('rcNewsBody'),s=document.getElementById('rcNewsStatus'),btn=document.getElementById('rcNewsSubmit');if(!t.value.trim()||!b.value.trim())return;if(!confirm('¿Publicar para todos los inversionistas?'))return;btn.disabled=true;try{const {error}=await db.from('rc_announcements').insert({title:t.value.trim(),body:b.value.trim()});if(error)throw error;t.value='';b.value='';s.textContent='Comunicado publicado.';await rcLoadNews();}catch(e){s.textContent='Error: '+e.message;}finally{btn.disabled=false;}});
 </script></body>
 </html>
