@@ -420,7 +420,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
 
         <!-- ROI RANKING -->
         <div class="card">
-          <div class="card-hd"><h3>Rendimiento por Inversor</h3><span style="font-size:11px;color:#5A6675;">Ordenado por ROI</span></div>
+          <div class="card-hd"><h3>Rendimiento por Inversor</h3><span style="font-size:11px;color:#5A6675;">Ordenado por retorno simple</span></div>
           <div class="card-bd" id="roiRanking" style="padding:8px 20px 20px;">
             <div style="text-align:center;padding:24px;color:#5A6675;font-size:13px;">Cargando...</div>
           </div>
@@ -861,7 +861,7 @@ async function updateDashboard(){
       if (rows.length !== source.length) throw new Error('Fechas inválidas en historial central');
       const st = computeStatsdet(rows);
       if (!st || !Number.isFinite(st.equity)) throw new Error('Cálculo inválido');
-      portfolio.push({id:cl.id,nombre:cl.nombre,dep:st.dep||0,equity:st.equity,roi:st.roi||0,pnl:(st.runP||0)+(st.runF||0),months:st.me?st.me.length:0,firstDate:st.firstDate});
+      portfolio.push({id:cl.id,nombre:cl.nombre,dep:st.dep||0,equity:st.equity,roi:st.roi||0,pnl:st.gestion,months:st.me?st.me.length:0,firstDate:st.firstDate});
     }
     $('dashCentralStatus').textContent = all.length.toLocaleString('es-PA')+' transacciones centrales · '+portfolio.length+' clientes vinculados · '+pending+' pendientes de activación'+(missing.length?' · Sin datos o vínculo único: '+missing.join(', '):'')+' · Validar balances con Vantage';
     const {data:reps,error} = await db.from('reportes').select('cliente_id,created_at,mes').order('created_at',{ascending:false}).limit(6);
@@ -1893,7 +1893,7 @@ function openDetalle(clienteId,nombre){
  closeDetalle();
  var page=$('modalReplica');
  $('replicaNombre').textContent=nombre+' · Vista del inversor';
- $('replicaFrame').src='inversores.html?v=20261003-preview1&admin_client='+encodeURIComponent(clienteId);
+ $('replicaFrame').src='inversores.html?v=20261211-neto1&admin_client='+encodeURIComponent(clienteId);
  page.hidden=false;document.body.style.overflow='hidden';
 }
 function closeReplica(){
@@ -1943,7 +1943,8 @@ function computeStatsdet(rows){
     } else if(/^depositfee$/.test(r.reason)){
       v=Math.abs(r.amount);
       cerrarTramo();
-      feesAporte+=v; eq-=v; base-=v; tramo=eq;
+      feesAporte+=v; eq-=v;
+      var feeMonth=mKey(r.time); monthlyPnl[feeMonth]=(monthlyPnl[feeMonth]||0)-v;
       if(inicial&&inicial.dk===dk) inicial.fee+=v;
       else { var ex=extras.filter(function(x){return x.dk===dk;})[0]; if(ex) ex.fee+=v; }
     } else if(/withdraw/i.test(r.reason)){
@@ -1962,10 +1963,10 @@ function computeStatsdet(rows){
   }
   cerrarTramo();
 
-  var dep=aportes-feesAporte;
+  var dep=aportes;
   var depGross=inicial?inicial.monto:0;
   var depFee=inicial?inicial.fee:0;
-  var equity=eq, roi=twr>0?(twr-1)*100:0;
+  var equity=eq, roi=aportes>0?(runP+runF-feesAporte)/aportes*100:0;
   var me=Object.entries(monthlyPnl).sort(function(a,b){return a[0].localeCompare(b[0]);});
   var posM=me.filter(function(e){return e[1]>0;}).length;
   var best=me.reduce(function(a,b){return b[1]>a[1]?b:a;},['',0]);
@@ -1975,7 +1976,7 @@ function computeStatsdet(rows){
   var es=sd.map(function(dk){return{dk:dk,eq:dailyEq[dk]};});
   var mEq={};es.forEach(function(e){mEq[e.dk.slice(0,7)]=e.eq;});
   return{dep:dep,depGross:depGross,depFeeAmt:depFee,equity:equity,roi:roi,runP:runP,runF:runF,days:days,firstDate:fd,lastDate:ld,me:me,posM:posM,best:best,es:es,mEq:mEq,
-         aportes:aportes,feesAporte:feesAporte,aportado:dep,retiros:retiros,gestion:runP+runF,
+         aportes:aportes,feesAporte:feesAporte,aportado:dep,retiros:retiros,gestion:runP+runF-feesAporte,
          inicial:inicial,extras:extras,salidas:salidas,aportesExtra:extras.length,flujos:flujos};
 }
 
@@ -1996,7 +1997,7 @@ function renderDetalle(stats, nombre){
   var sign=stats.roi>=0?'+':'';
   $('detROI').textContent=sign+fmtPct(stats.roi);
   $('detROI').style.color=stats.roi>=0?'#0B8A6B':'#C8483C';
-  $('detSub').textContent=(stats.me?stats.me.length:0)+' meses bajo gestión · Rendimiento neto';
+  $('detSub').textContent=(stats.me?stats.me.length:0)+' meses bajo gestión · Retorno simple sobre depósitos';
   $('detEquity').textContent=fmt(stats.equity);
 
   // Deposit breakdown
@@ -2013,14 +2014,14 @@ function renderDetalle(stats, nombre){
     }
     if(stats.retiros>0)
       L.push('Retiros ('+stats.salidas.length+'): <span style="color:#C8483C;font-weight:600;">-'+fmt(stats.retiros)+'</span>');
-    L.push('<span style="color:#23639E;font-weight:700;">Capital neto aportado: '+fmt(stats.aportado)+'</span>');
+    L.push('<span style="color:#23639E;font-weight:700;">Total depositado: '+fmt(stats.aportado)+'</span>');
     $('detDep').innerHTML=L.join('<br>');
   })();
 
 
 
   // KPIs
-  var netProfit=stats.runP+stats.runF;
+  var netProfit=stats.gestion;
   $('detProfit').textContent=(netProfit>=0?'+':'')+fmt(netProfit);
   $('detProfit').style.color=netProfit>=0?'#0B8A6B':'#C8483C';
   $('detDias').textContent=(stats.me?stats.me.length:0);
@@ -2170,7 +2171,7 @@ function drawDetChart(stats){
     <div style="background:#fff;border:1px solid #D6DDE6;border-radius:16px;padding:24px 28px;margin-bottom:10px;box-shadow:0 4px 20px rgba(20,22,27,.12);position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;">
       <div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle,rgba(35,99,158,.05) 0%,transparent 70%);pointer-events:none;"></div>
       <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">Rendimiento Total</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">Retorno simple acumulado</div>
         <div id="detROI" style="font-size:48px;font-weight:700;font-family:var(--sans);letter-spacing:-2px;line-height:1;">—</div>
         <div id="detSub" style="font-size:13px;color:#5A6675;margin-top:8px;">—</div>
       </div>
@@ -2184,7 +2185,7 @@ function drawDetChart(stats){
     <!-- KPIs -->
     <div id="detKpiRow" class="det-kpi-row" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;">
       <div style="background:#fff;border:1px solid #D6DDE6;border-radius:12px;padding:16px;box-shadow:0 1px 6px rgba(20,22,27,.06);">
-        <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">Beneficio actual</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">Beneficio neto acumulado</div>
         <div id="detProfit" style="font-size:19px;font-weight:700;letter-spacing:-.3px;">—</div>
       </div>
       <div style="background:#fff;border:1px solid #D6DDE6;border-radius:12px;padding:16px;box-shadow:0 1px 6px rgba(20,22,27,.06);">
