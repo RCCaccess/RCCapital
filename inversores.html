@@ -1315,10 +1315,10 @@ body{
 
     <div class="hero-performance">
       <div>
-        <div class="cap-label">Resultado de gestión</div>
+        <div class="cap-label">Beneficio neto acumulado</div>
         <div class="cap-delta">
           <span class="amt pos" id="capAmt">+$0.00</span>
-          <span class="pct" id="capPct">+0.00%</span>
+          <span class="pct" id="capPct" title="Retorno simple sobre depósitos brutos; no es TWR">+0.00%</span>
         </div>
         <p class="cap-note" id="capDesde">—</p>
       </div>
@@ -1391,7 +1391,7 @@ body{
         <div class="v num" id="sCap">—</div>
       </div>
       <div class="stat">
-        <div class="k">Resultado acumulado</div>
+        <div class="k">Beneficio neto acumulado</div>
         <div class="v num pos" id="sBen">—</div>
       </div>
       <div class="stat">
@@ -1722,7 +1722,7 @@ function parseCSV(text){
 function computeStats(rows){
   /* Recorre los movimientos en orden y mantiene tres cosas a la vez:
      - eq    capital real en cada momento
-     - base  capital aportado neto acumulado (aportes − fees − retiros)
+     - base  depósitos menos retiros (sin descontar comisiones)
      - twr   rendimiento encadenado, que aísla el resultado de gestión
              de las entradas y salidas de dinero                       */
   let eq = 0, base = 0, twr = 1, tramo = 0;
@@ -1750,7 +1750,9 @@ function computeStats(rows){
     } else if(isDepositFee(r)){
       const v = Math.abs(r.amount);
       cerrarTramo();
-      feesAporte += v; eq -= v; base -= v; tramo = eq;
+      feesAporte += v; eq -= v;
+      const mk = mKey(r.time);
+      monthlyPnl[mk] = (monthlyPnl[mk] || 0) - v;
       // el fee se asocia al aporte del mismo día
       if(inicial && inicial.dk === dk) inicial.fee += v;
       else { const e = extras.find(x => x.dk === dk); if(e) e.fee += v; }
@@ -1773,10 +1775,10 @@ function computeStats(rows){
   }
   cerrarTramo();
 
-  const aportado = aportes - feesAporte;          // lo que realmente entró a gestión
+  const aportado = aportes; // depósitos brutos
   const equity   = eq;                            // capital actual real
-  const gestion  = runP + runF;                   // resultado de la gestión
-  const roi      = twr > 0 ? (twr - 1) * 100 : 0; // rendimiento encadenado
+  const gestion = runP + runF - feesAporte; // beneficio después de todas las comisiones
+  const roi = aportes > 0 ? gestion / aportes * 100 : 0; // retorno simple sobre depósitos brutos
 
   const me   = Object.entries(monthlyPnl).sort(([a],[b]) => a.localeCompare(b));
   const posM = me.filter(([,v]) => v > 0).length;
@@ -1843,7 +1845,7 @@ function construirModelo(st, cli){
     nombre: cli.nombre,
     depositos: st.depGross,
     feeActivacion: st.depFeeAmt,
-    capitalInicial: st.dep,
+    capitalInicial: st.depGross,
     aportes: st.aportes,
     feesAporte: st.feesAporte,
     aportado: st.aportado,
@@ -2180,7 +2182,7 @@ function pintarMovimientos(){
   const filas = [];
   filas.push(['Total aportado', usd(D.aportado), '']);
   if(D.retiros > 0) filas.push(['Total retirado', '−'+usd(D.retiros), 'neg']);
-  filas.push(['Resultado de gestión', usdS(D.gestion), D.gestion >= 0 ? 'pos' : 'neg']);
+  filas.push(['Beneficio neto acumulado', usdS(D.gestion), D.gestion >= 0 ? 'pos' : 'neg']);
   $('#movLedger').innerHTML = filas.map(([k,v,cl]) =>
       '<div class="ledger-row"><span>'+k+'</span><b'+(cl?' class="'+cl+'"':'')+'>'+v+'</b></div>'
     ).join('') +
@@ -2202,7 +2204,7 @@ function filaRendimiento(k, v, inicio){
   return '<div class="performance-row">'+
     '<div class="performance-main">'+
       '<div class="performance-month">'+label+' · '+MES_LARGO[d.getMonth()]+' '+d.getFullYear()+'</div>'+
-      '<div class="performance-period">Cierre mensual de gestión</div>'+
+      '<div class="performance-period">Resultado mensual después de comisiones</div>'+
     '</div>'+
     '<div class="performance-right">'+
       '<div class="performance-value '+(positivo?'pos':'neg')+'">'+usdS(v)+'</div>'+
@@ -2294,7 +2296,7 @@ function pintarTodo(){
   partes.push('Aportado <span class="dv">'+usd(D.aportado)+'</span>'
     + (D.aportesExtra > 0 ? ' <span style="color:var(--faint);">('+(D.aportesExtra+1)+' aportes)</span>' : ''));
   if(D.retiros > 0) partes.push('Retirado <span class="fee">−'+usd(D.retiros)+'</span>');
-  partes.push('Gestión <span class="'+(D.gestion>=0?'cap':'fee')+'">'+usdS(D.gestion)+'</span>');
+  partes.push('Beneficio <span class="'+(D.gestion>=0?'cap':'fee')+'">'+usdS(D.gestion)+'</span>');
   $('#capSub').innerHTML = partes.join('  ·  ');
   $('#inspira').textContent = mensajeInspirador(D);
 
@@ -2425,7 +2427,7 @@ function cuerpoSolicitud(tipo, monto, extra, ref){
   L.push('— Situación actual —');
   L.push('Capital actual:  ' + usd(D.capital));
   L.push('Capital inicial: ' + usd(D.capitalInicial));
-  L.push('Rendimiento:     ' + (D.rendimiento >= 0 ? '+' : '−') + Math.abs(D.rendimiento).toFixed(2) + '%');
+  L.push('Retorno simple:  ' + (D.rendimiento >= 0 ? '+' : '−') + Math.abs(D.rendimiento).toFixed(2) + '%');
   if(tipo === 'retiro'){
     L.push('Queda en gestión:' + usd(Math.max(0, D.capital - monto)));
   } else {
