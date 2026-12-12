@@ -1332,6 +1332,7 @@ body{
     <p class="inspira" id="inspira">—</p>
   </section>
 
+  <section id="rcNewsSection" class="sec" hidden><div class="card" style="overflow-wrap:anywhere"><div class="section-kicker">RC CAPITAL · COMUNICADO DEL GESTOR</div><div id="rcNewsLatest"></div><details id="rcNewsArchive" hidden style="margin-top:16px"><summary style="cursor:pointer;color:var(--blue)">Ver comunicados anteriores</summary><div id="rcNewsOlder"></div></details></div></section>
   <!-- ══ OBJETIVO ══ -->
   <section class="sec rv">
     <div class="sec-head">
@@ -2627,6 +2628,7 @@ async function cargarReporte(cli, actualizar=false){
   reporteCargado=version;
   reporteVacio=false;
   verApp();
+  rcInvestorNews();
   pintarTodo();
   rcReadOnlyUI();
   pintar(1);
@@ -2688,6 +2690,10 @@ $('#gBtn').addEventListener('click', entrar);
  }catch(e){console.error(e);}}
  verGate();
 })();
+
+let rcNewsBusy=false;
+async function rcInvestorNews(){const section=document.getElementById('rcNewsSection');if(!section||!reporteAutorizado||rcNewsBusy)return;rcNewsBusy=true;try{const {data,error}=await db.from('rc_announcements').select('title,body,published_at').eq('is_published',true).order('published_at',{ascending:false}).limit(50);if(error)throw error;if(!reporteAutorizado)return;const latest=document.getElementById('rcNewsLatest'),older=document.getElementById('rcNewsOlder');latest.replaceChildren();older.replaceChildren();section.hidden=!data.length;document.getElementById('rcNewsArchive').hidden=data.length<2;for(const [i,r] of data.entries()){const box=document.createElement('article');box.style.cssText='padding:12px 0;border-bottom:1px solid var(--line-soft)';const h=document.createElement('h3');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.body;p.style.cssText='white-space:pre-wrap;margin:10px 0;color:var(--muted)';const d=document.createElement('small');d.textContent=new Date(r.published_at).toLocaleString('es-PA',{timeZone:'America/Panama',dateStyle:'medium',timeStyle:'short'});box.append(h,p,d);(i?older:latest).append(box);}}catch(e){section.hidden=true;console.error('Comunicados:',e);}finally{rcNewsBusy=false;}}
+setInterval(()=>{if(!document.hidden)rcInvestorNews();},60000);
 </script>
 </body>
 </html>
