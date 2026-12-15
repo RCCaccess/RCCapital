@@ -2571,11 +2571,16 @@ let reporteCargado = null;
 let reporteAutorizado = false;
 let reporteActualizando = false;
 let reporteVacio = false;
-async function actualizarEstadoCuenta(manual=false){
+async function rcRegisterDashboardView(cli){
+ if(rcPreviewMode || rcAdminPreview || document.hidden || cliente!==cli)return;
+ try{const {error}=await db.rpc('rc_record_dashboard_view',{p_cliente_id:String(cli.id)});if(error)console.warn('Registro de visita no disponible',error.message);}
+ catch(e){console.warn('Registro de visita no disponible');}
+}
+async function actualizarEstadoCuenta(manual=false,visibleReturn=false){
   if(!cliente || !reporteAutorizado || reporteActualizando || document.hidden)return;
   reporteActualizando=true;
   try{
-    await cargarReporte(cliente, true);
+    await cargarReporte(cliente, true, manual || visibleReturn);
     if(manual)alert("Estado de cuenta actualizado.");
   }catch(e){
     if(manual)alert(e.message || "No pudimos actualizar tu estado de cuenta. Intenta de nuevo.");
@@ -2583,9 +2588,9 @@ async function actualizarEstadoCuenta(manual=false){
   }finally{reporteActualizando=false;}
 }
 setInterval(()=>actualizarEstadoCuenta(),60000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualizarEstadoCuenta();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualizarEstadoCuenta(false,true);});
 window.addEventListener("online",()=>actualizarEstadoCuenta());
-async function cargarReporte(cli, actualizar=false){
+async function cargarReporte(cli, actualizar=false, registrarVisita=!actualizar){
   cliente = cli;
   if(!actualizar){
     reporteAutorizado=false;
@@ -2597,7 +2602,7 @@ async function cargarReporte(cli, actualizar=false){
   if(error) throw new Error('No pudimos conectar con tus datos: '+error.message);
   if(!Array.isArray(data)) throw new Error('Respuesta de historial inválida');
   const version=JSON.stringify(data);
-  if(actualizar && version === reporteCargado)return;
+  if(actualizar && version === reporteCargado){if(registrarVisita && !reporteVacio)void rcRegisterDashboardView(cli);return;}
   if(actualizar && reporteVacio && data.length){location.reload();return;}
   if(!data.length){
     if(actualizar && !reporteVacio){location.reload();return;}
@@ -2632,6 +2637,7 @@ async function cargarReporte(cli, actualizar=false){
   pintarTodo();
   rcReadOnlyUI();
   pintar(1);
+  if(registrarVisita)void rcRegisterDashboardView(cli);
   setTimeout(animarGrafico, 320);
   const obs = new IntersectionObserver(en => {
     en.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
