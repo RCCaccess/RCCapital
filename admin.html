@@ -294,7 +294,42 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
 .requests-head{display:flex;justify-content:space-between;align-items:start;gap:16px;flex-wrap:wrap}.request-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.request-tabs .active{background:#23639e;color:#fff;border-color:#23639e}.request-section{margin:28px 0}.request-section h3{margin-bottom:14px}.request-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.request-card{padding:20px;border:1px solid var(--border);background:#fff;border-radius:16px;min-width:0;box-shadow:0 2px 8px #10203908}.request-card h4{font-size:16px;margin:0}.request-card-header{display:flex;justify-content:space-between;gap:10px;align-items:start}.request-status{font-size:11px;padding:5px 8px;border-radius:20px;background:#edf2f7;color:#35516e}.request-card p{font-size:13px;line-height:1.6;margin:10px 0;color:var(--muted);overflow-wrap:anywhere}.request-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.request-note{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0}.bind-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}.bind-grid label{font-size:12px;color:var(--muted)}.bind-grid select,.bind-grid input{width:100%;padding:12px;margin-top:8px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:16px;min-width:0}.bind-grid button{min-height:46px}.request-empty{grid-column:1/-1;padding:24px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:13px}@media(max-width:760px){.request-grid,.bind-grid{grid-template-columns:1fr}.request-card{padding:16px}.bind-grid button{width:100%}}
 </style>
-<script src="config.js"></script></head>
+<script src="config.js"></script><style>
+#page-dashboard .page-title{font-size:30px;letter-spacing:-1px;color:#163A61} #page-dashboard .page-sub{font-size:14px} #dashCentralStatus{background:#EBF2F9;border-radius:10px;padding:12px;font-size:12px;overflow-wrap:anywhere}
+#page-dashboard .rc-kpis{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))!important;gap:12px!important} #page-dashboard .rc-kpis>div,#page-dashboard .stat-box,#dashChartsRow>div,#page-dashboard .card{border:1px solid #D6DDE6!important;border-radius:18px!important;box-shadow:0 4px 16px rgba(22,58,97,.06)!important;min-width:0} #page-dashboard .rc-kpis>div:first-child{background:linear-gradient(145deg,#163A61,#23639E)!important;border:0!important} #page-dashboard .rc-kpis>div:first-child>div{color:#fff!important} #page-dashboard .rc-kpis>div:first-child>div:last-child{color:#D6E7F6!important} #page-dashboard .rc-kpis>div>div:nth-child(2){font-size:clamp(19px,2.3vw,27px)!important;overflow-wrap:anywhere}
+#dashChartsRow{align-items:start;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important;gap:16px!important} #dashChartsRow>div>div:first-child{font-size:16px!important;letter-spacing:-.3px} .rc-aum-row{padding:10px 0;border-bottom:1px solid #E8EDF2} .rc-aum-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px} .rc-aum-name{font-weight:600;overflow-wrap:anywhere;min-width:0} .rc-aum-value{font-family:var(--mono);white-space:nowrap;font-weight:600;color:#163A61} .rc-aum-track{height:8px;background:#EBF2F9;border-radius:8px;overflow:hidden;margin-top:8px} .rc-aum-fill{height:100%;background:linear-gradient(90deg,#2C74B4,#23639E);border-radius:8px} .rc-aum-meta{font-size:11px;color:#5A6675;margin-top:4px;text-align:right} .rc-rank-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(65px,auto));gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #E8EDF2} .rc-rank-row>div{min-width:0;overflow-wrap:anywhere} .rc-rank-head{font-size:10px;color:#5A6675;text-transform:uppercase;letter-spacing:.4px} .rc-perf-ring{width: min(190px,100%);aspect-ratio:1;border-radius:50%;margin:12px auto 20px;display:grid;place-items:center} .rc-perf-center{width:73%;aspect-ratio:1;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center} .rc-perf-center strong{font-size:32px;color:#163A61;line-height:1.1} .rc-perf-center span{font-size:12px;color:#5A6675} .rc-perf-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;font-size:12px;gap:8px} @media(max-width:760px){#dashChartsRow{grid-template-columns:minmax(0,1fr)!important} #page-dashboard .rc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important} #page-dashboard .rc-kpis>div{padding:14px!important} .rc-rank-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .rc-rank-row>div:first-child{grid-column:1/-1} .rc-rank-head{display:none} .rc-rank-row>div[data-label]:before{content:attr(data-label);display:block;font:10px Inter,sans-serif;color:#5A6675;margin-bottom:4px} }
+</style>
+<style id="rc-admin-unified-design">
+/* Unified administrative visual system — presentation only */
+:root{--r:10px;--rm:16px;--shadow:0 4px 18px rgba(22,58,97,.07);--shadow-lg:0 16px 44px rgba(22,58,97,.14)}
+.content{min-width:0;background:#F5F7FA;padding:clamp(16px,3vw,36px)}
+.sidebar{width:246px;padding:24px 16px;background:linear-gradient(165deg,#1D4B7C,#163A61 52%,#102A47);}
+.sidebar-logo{padding:8px 5px 22px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.13)}
+.sidebar-nav-group{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sidebar .nav-item{position:relative;min-height:48px;padding:12px 14px;border:1px solid transparent;border-radius:12px!important;font-size:13px;font-weight:600;gap:12px;margin:0;transition:background .16s,border-color .16s,color .16s}
+.sidebar .nav-item .icon{display:grid;place-items:center;width:24px;color:#B8D4EE}
+.sidebar .nav-item.active{background:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.19);box-shadow:0 4px 14px rgba(0,0,0,.09)}
+.sidebar .nav-item.active:before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;background:#B8D4EE;border-radius:3px}
+.sidebar .nav-item.active .icon{color:#fff}.sidebar-bottom{padding-top:20px}.sidebar .logout-btn{min-height:44px;border-radius:12px;background:rgba(255,255,255,.07);color:#F5D6D3;border-color:rgba(255,255,255,.15)}
+.sidebar.collapsed .nav-item{padding:10px 4px}.sidebar.collapsed .sidebar-logo{padding-inline:0}
+.admin-page-bar{border-radius:14px;border:1px solid #D6DDE6;background:#fff;box-shadow:var(--shadow)}
+.page-title,#page-comunicados>h2{font-size:clamp(24px,3vw,30px);font-weight:750;letter-spacing:-.8px;color:#163A61;line-height:1.2}
+.page-sub,#page-comunicados>p{color:#5A6675;line-height:1.6;font-size:13px}
+.card,.stat-box{border-radius:18px;border-color:#D6DDE6;box-shadow:var(--shadow);min-width:0}
+.card-hd{padding:18px 20px;gap:12px;flex-wrap:wrap;border-color:#E4E9F0}.card-hd h3{font-size:15px;color:#163A61;letter-spacing:-.2px}.card-bd{padding:20px;min-width:0}
+.stats-row{gap:14px}.stat-box{padding:20px;background:#fff}.stat-box .sl{line-height:1.5;font-size:11px}.stat-box .sv{font-size:clamp(19px,2.2vw,28px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.btn,.btn-primary,#rcNewsSubmit{border-radius:10px;font-weight:650;min-height:38px;justify-content:center;transition:background .15s,box-shadow .15s}.btn{background:#fff;border-color:#D6DDE6;color:#163A61}.btn:hover{background:#EBF2F9}.btn.accent,.btn-primary,#rcNewsSubmit{background:var(--btn-grad)!important;color:#fff!important;border-color:#23639E;box-shadow:0 3px 9px rgba(35,99,158,.15)}.btn.accent:hover,.btn-primary:hover,#rcNewsSubmit:hover{background:var(--btn-hover)!important}.btn.danger{color:var(--bad);background:#FBEDEC;border-color:#EAC6C2}.btn.good{color:var(--good);background:#E7F4F0;border-color:#C1E3D9}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #A8C2DA;outline-offset:2px}
+.tbl-wrap{border-radius:12px}table th{background:#F1F4F8;color:#53677B;font-size:11px;letter-spacing:.35px}table td{border-color:#E4E9F0}table tr:hover td{background:#F5F8FC}th,td{padding:13px 14px}
+.form-field input,.form-field select,.field input,#rcNewsTitle,#rcNewsBody{background:#FAFBFC;border:1px solid #D6DDE6!important;border-radius:10px!important;min-height:42px;color:var(--text)}.form-field input:focus,.form-field select:focus,.field input:focus,#rcNewsTitle:focus,#rcNewsBody:focus{border-color:#23639E!important;box-shadow:0 0 0 3px rgba(35,99,158,.10)}
+.file-input{background:#F1F6FB;border-radius:12px;padding:18px}.file-input::file-selector-button{background:#23639E;color:white;border:0;border-radius:8px;padding:9px 12px;margin-right:10px;cursor:pointer}
+.request-section,.request-binding{border-radius:14px!important;border-color:#D6DDE6!important}.request-note{line-height:1.6}.request-tabs{gap:8px}.request-tabs button{border-radius:10px!important;min-height:40px}
+#page-comunicados>h3{color:#163A61;font-size:16px}#rcNewsForm label{font-weight:650;font-size:12px;color:#53677B}#rcNewsList>div{border-radius:14px!important}
+#mcChart{max-width:100%}.login-box{box-shadow:var(--shadow-lg)}.modal{max-height:90vh;overflow-y:auto}.empty{background:#FAFBFC;border-radius:12px}.badge{font-weight:650}
+@media(max-width:768px){.content{padding:14px}.sidebar-nav-group{flex-direction:column;overflow:visible;flex:0 0 auto}.sidebar .nav-item{min-height:48px}.sidebar-logo{margin-bottom:14px}.stats-row,#mcStats .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.stat-box{padding:14px}.stat-box .sv{font-size:21px}.card-hd,.card-bd{padding:15px}.form-field input,.form-field select,.field input,#rcNewsTitle,#rcNewsBody{font-size:16px}.request-tabs{flex-wrap:wrap}#mcStats .card-hd>div{flex-wrap:wrap}.modal{max-height:85vh}}
+@media(prefers-reduced-motion:reduce){.sidebar .nav-item,.btn,.btn-primary{transition:none}}
+</style>
+</head>
 <body>
 
 <!-- LOGIN -->
@@ -333,17 +368,17 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
       </div>
       <div class="sidebar-nav-group">
         <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard',this)">
-          <span class="icon">📊</span><span class="nav-label"> Dashboard</span>
+          <span class="icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="nav-label"> Dashboard</span>
         </button>
-        <button class="nav-item" data-page="ingresos" id="rcSolicitudesNav" onclick="showPage('ingresos',this);loadIngresos()"><span class="icon" aria-hidden="true">📨</span><span class="nav-label"> Solicitudes</span><span id="rcSolicitudesBadge" class="rc-notification-badge" hidden aria-live="polite"></span></button><button class="nav-item" data-page="clientes" onclick="showPage('clientes',this)">
-          <span class="icon">👥</span><span class="nav-label"> Clientes</span>
+        <button class="nav-item" data-page="ingresos" id="rcSolicitudesNav" onclick="showPage('ingresos',this);loadIngresos()"><span class="icon" aria-hidden="true"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="nav-label"> Solicitudes</span><span id="rcSolicitudesBadge" class="rc-notification-badge" hidden aria-live="polite"></span></button><button class="nav-item" data-page="clientes" onclick="showPage('clientes',this)">
+          <span class="icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></span><span class="nav-label"> Clientes</span>
         </button>
         <button class="nav-item" data-page="reportes" onclick="showPage('reportes',this)">
-          <span class="icon">📁</span><span class="nav-label"> Reportes</span>
+          <span class="icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span><span class="nav-label"> Reportes</span>
         </button>
-        <button class="nav-item" data-page="comunicados" onclick="showPage('comunicados',this)"><span class="icon">📢</span><span class="nav-label"> Comunicados</span></button>
+        <button class="nav-item" data-page="comunicados" onclick="showPage('comunicados',this)"><span class="icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l10 5V5L8 10zM8 14l2 6M21 9v6"/></svg></span><span class="nav-label"> Comunicados</span></button>
         <button class="nav-item" data-page="micuenta" onclick="showPage('micuenta',this)">
-          <span class="icon">💰</span><span class="nav-label"> Mi Cuenta</span>
+          <span class="icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8h18m0 4h-6v4h6"/></svg></span><span class="nav-label"> Mi Cuenta</span>
         </button>
       </div>
       <div class="sidebar-bottom">
@@ -375,7 +410,7 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
         <div class="page-sub">Panorama general del fondo</div><p id="dashCentralStatus" role="status" style="margin-bottom:16px;color:var(--muted)">Sincronizando historial central…</p>
 
         <!-- KEY METRICS -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px;">
+        <div class="rc-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px;">
           <div style="background:#fff;border:1px solid #D6DDE6;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(20,22,27,.07);">
             <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">AUM Total</div>
             <div id="statAUM" style="font-size:24px;font-weight:700;color:#0E1620;font-family:var(--mono);">—</div>
@@ -408,13 +443,13 @@ html,body{width:100%;min-width:0}.layout{width:100%;min-width:0}.content{min-wid
           <div style="background:#fff;border:1px solid #D6DDE6;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(20,22,27,.07);">
             <div style="font-size:13px;font-weight:700;color:#0E1620;margin-bottom:4px;">Capital por Inversor</div>
             <div style="font-size:11px;color:#5A6675;margin-bottom:16px;">Distribución del AUM</div>
-            <canvas id="chartAUM" style="width:100%;height:220px;"></canvas>
+            <div id="chartAUM"></div>
           </div>
           <!-- Performance distribution -->
           <div style="background:#fff;border:1px solid #D6DDE6;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(20,22,27,.07);">
             <div style="font-size:13px;font-weight:700;color:#0E1620;margin-bottom:4px;">Rendimiento</div>
-            <div style="font-size:11px;color:#5A6675;margin-bottom:16px;">Inversores en positivo vs negativo</div>
-            <canvas id="chartPerf" style="width:100%;height:180px;"></canvas>
+            <div style="font-size:11px;color:#5A6675;margin-bottom:16px;">Distribución por retorno simple</div>
+            <div id="chartPerf"></div>
             <div id="perfLegend" style="display:flex;flex-direction:column;gap:8px;margin-top:16px;"></div>
           </div>
         </div>
@@ -919,119 +954,19 @@ async function updateDashboard(){
 
 // ── AUM per client — horizontal bar chart ──
 function drawAUMChart(portfolio){
-  var canvas = $('chartAUM'); if(!canvas) return;
-  var dpr = window.devicePixelRatio||1;
-  var rect = canvas.getBoundingClientRect();
-  var W = Math.max(300, rect.width||500), H = 220;
-  canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
-  canvas.style.width = W+'px'; canvas.style.height = H+'px';
-  var ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,W,H);
-
-  if(!portfolio.length){
-    ctx.fillStyle='#A8C2DA';ctx.font='13px Inter,sans-serif';ctx.textAlign='center';
-    ctx.fillText('Sin datos',W/2,H/2);return;
-  }
-
-  var sorted = portfolio.slice().sort(function(a,b){return b.equity-a.equity;}).slice(0,6);
-  var maxEq = Math.max.apply(null, sorted.map(function(p){return p.equity;}))||1;
-  var pad = {l:110,r:60,t:8,b:8};
-  var iw = W-pad.l-pad.r;
-  var barH = Math.min(28,(H-pad.t-pad.b)/sorted.length - 6);
-  var gap = ((H-pad.t-pad.b) - barH*sorted.length)/Math.max(1,sorted.length-1);
-
-  sorted.forEach(function(p,i){
-    var by = pad.t + i*(barH+gap);
-    var bw = Math.max(2, iw*(p.equity/maxEq));
-
-    // Name
-    ctx.fillStyle='#0E1620';ctx.font='500 12px Inter,sans-serif';ctx.textAlign='right';
-    var name = p.nombre.length>14 ? p.nombre.slice(0,13)+'…' : p.nombre;
-    ctx.fillText(name, pad.l-10, by+barH/2+4);
-
-    // Bar track
-    ctx.fillStyle='#F1F4F8';
-    ctx.beginPath();
-    if(ctx.roundRect) ctx.roundRect(pad.l, by, iw, barH, 5); else ctx.rect(pad.l, by, iw, barH);
-    ctx.fill();
-
-    // Bar fill — gradient
-    var grd = ctx.createLinearGradient(pad.l,0,pad.l+bw,0);
-    grd.addColorStop(0,'#2C74B4'); grd.addColorStop(1,'#23639E');
-    ctx.fillStyle = grd;
-    ctx.beginPath();
-    if(ctx.roundRect) ctx.roundRect(pad.l, by, bw, barH, 5); else ctx.rect(pad.l, by, bw, barH);
-    ctx.fill();
-
-    // Value
-    ctx.fillStyle='#0E1620';ctx.font='600 11px "JetBrains Mono",monospace';ctx.textAlign='left';
-    var v = p.equity>=1000 ? '$'+(p.equity/1000).toFixed(1)+'k' : '$'+Math.round(p.equity);
-    ctx.fillText(v, pad.l+bw+8, by+barH/2+4);
-  });
+ const el=$('chartAUM'); if(!el)return;
+ const rows=portfolio.slice().sort((a,b)=>b.equity-a.equity);
+ const max=Math.max(0,...rows.map(p=>p.equity))||1;
+ const total=rows.reduce((a,p)=>a+p.equity,0);
+ const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+ el.innerHTML=rows.length?rows.map(p=>'<div class="rc-aum-row"><div class="rc-aum-top"><span class="rc-aum-name">'+rcEscape(p.nombre)+'</span><span class="rc-aum-value">'+usd(p.equity)+'</span></div><div class="rc-aum-track"><div class="rc-aum-fill" style="width:'+Math.max(0,Math.min(100,p.equity/max*100))+'%"></div></div><div class="rc-aum-meta">'+(total>0?(p.equity/total*100).toFixed(1)+'% del capital vinculado':'—')+'</div></div>').join(''):'<p>Sin datos</p>';
 }
-
-// ── Performance donut chart ──
 function drawPerfChart(portfolio){
-  var canvas = $('chartPerf'); if(!canvas) return;
-  var dpr = window.devicePixelRatio||1;
-  var rect = canvas.getBoundingClientRect();
-  var W = Math.max(200, rect.width||300), H = 180;
-  canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
-  canvas.style.width = W+'px'; canvas.style.height = H+'px';
-  var ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,W,H);
-
-  var pos = portfolio.filter(function(p){return p.roi>=0;}).length;
-  var neg = portfolio.length - pos;
-  var total = portfolio.length;
-
-  if(!total){
-    ctx.fillStyle='#A8C2DA';ctx.font='13px Inter,sans-serif';ctx.textAlign='center';
-    ctx.fillText('Sin datos',W/2,H/2);return;
-  }
-
-  var cx = W/2, cy = H/2, R = Math.min(W,H)/2 - 14, r = R*0.62;
-  var segs = [
-    {v:pos, c:'#0B8A6B', label:'En positivo'},
-    {v:neg, c:'#C8483C', label:'En negativo'}
-  ].filter(function(s){return s.v>0;});
-
-  var start = -Math.PI/2;
-  segs.forEach(function(s){
-    var ang = (s.v/total)*Math.PI*2;
-    ctx.beginPath();
-    ctx.arc(cx,cy,R,start,start+ang);
-    ctx.arc(cx,cy,r,start+ang,start,true);
-    ctx.closePath();
-    ctx.fillStyle=s.c;ctx.fill();
-    // subtle separator
-    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
-    start += ang;
-  });
-
-  // Center text
-  ctx.fillStyle='#0E1620';ctx.font='700 22px Inter,sans-serif';ctx.textAlign='center';
-  ctx.fillText(String(total),cx,cy+2);
-  ctx.fillStyle='#5A6675';ctx.font='500 10px Inter,sans-serif';
-  ctx.fillText('inversores',cx,cy+16);
-
-  // Legend
-  var lg = $('perfLegend');
-  if(lg){
-    lg.innerHTML = '';
-    [{n:'En positivo',v:pos,c:'#0B8A6B'},{n:'En negativo',v:neg,c:'#C8483C'}].forEach(function(s){
-      var pct = total>0 ? (s.v/total*100).toFixed(0) : 0;
-      lg.innerHTML += '<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">'+
-        '<div style="display:flex;align-items:center;gap:7px;">'+
-          '<span style="width:9px;height:9px;border-radius:2px;background:'+s.c+';display:inline-block;"></span>'+
-          '<span style="color:#0E1620;">'+s.n+'</span>'+
-        '</div>'+
-        '<span style="font-family:var(--mono);font-weight:600;color:#0E1620;">'+s.v+' <span style="color:#5A6675;font-weight:400;">('+pct+'%)</span></span>'+
-      '</div>';
-    });
-  }
+ const el=$('chartPerf'),lg=$('perfLegend'); if(!el||!lg)return;
+ const total=portfolio.length,pos=portfolio.filter(p=>p.roi>0).length,neg=portfolio.filter(p=>p.roi<0).length,zero=total-pos-neg;
+ const pct=n=>total?n/total*100:0;
+ el.innerHTML=total?'<div class="rc-perf-ring" role="img" aria-label="Distribución del rendimiento" style="background:conic-gradient(#0B8A6B 0 '+pct(pos)+'%,#C8483C '+pct(pos)+'% '+pct(pos+neg)+'%,#93A1B0 '+pct(pos+neg)+'% 100%)"><div class="rc-perf-center"><strong>'+total+'</strong><span>inversores</span></div></div>':'<p>Sin datos</p>';
+ lg.innerHTML=total?[["En positivo",pos,"#0B8A6B","#E7F4F0"],["En negativo",neg,"#C8483C","#FBEDEC"],["Sin variación",zero,"#5A6675","#F1F4F8"]].filter(x=>x[1]>0||x[0]!=="Sin variación").map(x=>'<div class="rc-perf-item" style="background:'+x[3]+';color:'+x[2]+'"><span>'+x[0]+'</span><strong>'+x[1]+' · '+pct(x[1]).toFixed(0)+'%</strong></div>').join(''):'';
 }
 
 // ── ROI ranking list ──
@@ -1045,19 +980,19 @@ function renderROIRanking(portfolio){
   var sorted = portfolio.slice().sort(function(a,b){return b.roi-a.roi;});
   var maxAbs = Math.max.apply(null, sorted.map(function(p){return Math.abs(p.roi);}))||1;
 
-  el.innerHTML = sorted.map(function(p){
+  el.innerHTML = '<div class="rc-rank-row rc-rank-head"><div>Inversor</div><div>Depositado</div><div>Capital</div><div>Retorno</div></div>' + sorted.map(function(p){
     var isPos = p.roi>=0;
     var w = Math.min(100, Math.abs(p.roi)/maxAbs*100);
-    return '<div style="display:grid;grid-template-columns:1fr 90px 90px 70px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #E8EDF2;">'+
+    return '<div class="rc-rank-row">'+
       '<div>'+
         '<div style="font-size:13px;font-weight:600;color:#0E1620;margin-bottom:5px;">'+rcEscape(p.nombre)+'</div>'+
         '<div style="height:5px;background:#F1F4F8;border-radius:3px;overflow:hidden;">'+
           '<div style="height:100%;width:'+w+'%;background:'+(isPos?'#0B8A6B':'#C8483C')+';border-radius:3px;"></div>'+
         '</div>'+
       '</div>'+
-      '<div style="text-align:right;font-family:var(--mono);font-size:12px;color:#5A6675;">'+fmtUSD(p.dep)+'</div>'+
-      '<div style="text-align:right;font-family:var(--mono);font-size:12px;font-weight:600;color:#0E1620;">'+fmtUSD(p.equity)+'</div>'+
-      '<div style="text-align:right;font-family:var(--mono);font-size:13px;font-weight:700;color:'+(isPos?'#0B8A6B':'#C8483C')+';">'+(isPos?'+':'')+p.roi.toFixed(1)+'%</div>'+
+      '<div style="text-align:right;font-family:var(--mono);font-size:12px;color:#5A6675;" data-label="Depositado">'+fmtUSD(p.dep)+'</div>'+
+      '<div style="text-align:right;font-family:var(--mono);font-size:12px;font-weight:600;color:#0E1620;" data-label="Capital">'+fmtUSD(p.equity)+'</div>'+
+      '<div style="text-align:right;font-family:var(--mono);font-size:13px;font-weight:700;color:'+(isPos?'#0B8A6B':'#C8483C')+';" data-label="Retorno">'+(isPos?'+':'')+p.roi.toFixed(1)+'%</div>'+
     '</div>';
   }).join('');
 }
