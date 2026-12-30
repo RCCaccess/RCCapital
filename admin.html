@@ -329,6 +329,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:768px){.content{padding:14px}.sidebar-nav-group{flex-direction:column;overflow:visible;flex:0 0 auto}.sidebar .nav-item{min-height:48px}.sidebar-logo{margin-bottom:14px}.stats-row,#mcStats .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.stat-box{padding:14px}.stat-box .sv{font-size:21px}.card-hd,.card-bd{padding:15px}.form-field input,.form-field select,.field input,#rcNewsTitle,#rcNewsBody{font-size:16px}.request-tabs{flex-wrap:wrap}#mcStats .card-hd>div{flex-wrap:wrap}.modal{max-height:85vh}}
 @media(prefers-reduced-motion:reduce){.sidebar .nav-item,.btn,.btn-primary{transition:none}}
 </style>
+<style>
+.rc-editor-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:18px;align-items:start;margin:18px 0 24px}
+.rc-editor-card{padding:20px;min-width:0}.rc-editor-heading{font-size:17px;color:#163a61;margin:0 0 17px}
+#rcNewsForm{display:grid;gap:10px}#rcNewsTitle,#rcNewsBody,#rcNewsCategory{width:100%;min-width:0;font:inherit;border:1px solid #d6dde6;border-radius:9px;background:#fafbfc;color:#1d2d3c;padding:11px}#rcNewsBody{resize:vertical;line-height:1.6;min-height:145px}
+.rc-emoji{display:flex;flex-wrap:wrap;gap:5px}.rc-emoji button{border:1px solid #d6dde6;background:#fff;border-radius:8px;padding:5px;min-width:32px;min-height:32px;font-size:17px;cursor:pointer}.rc-emoji button:hover{background:#eaf3fb}
+.rc-editor-sub{display:flex;justify-content:space-between;gap:8px;color:#617284;font-size:11px}.rc-editor-section{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.rc-editor-section h4{font-size:14px;color:#163a61;margin-right:auto}.rc-filter-label{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}#rcNewsCategory{width:auto;font-size:12px;padding:7px}
+.rc-news-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:325px;overflow:auto;padding:3px}.rc-news-choice{border:1px solid #d6dde6;border-radius:9px;padding:0;text-align:left;background:#fff;color:#163a61;cursor:pointer;overflow:hidden;font-size:12px;font-weight:600}.rc-news-choice img{width:100%;aspect-ratio:3/1;object-fit:cover;display:block}.rc-news-choice span{display:block;padding:7px 8px}.rc-news-choice[aria-pressed="true"]{outline:2px solid #23639e;border-color:#23639e;background:#e8f1fa}.rc-no-banner{height:auto;aspect-ratio:3/1;display:grid!important;place-content:center;background:#f0f3f7;color:#53677b}
+.rc-hint{font-size:12px;line-height:1.5;color:#617284;margin:3px 0}
+.rc-recipients{border:1px solid #d6dde6;border-radius:12px;padding:13px;background:#f8fafc;min-width:0}.rc-check{display:flex;align-items:center;gap:8px;line-height:1.5}.rc-check input{accent-color:#23639e;width:17px;height:17px;flex:none}.rc-recipients-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 6px;font-size:12px}.rc-recipients-head .btn{min-height:30px;padding:6px 9px}.rc-recipient-list{max-height:170px;overflow:auto;display:grid;gap:5px;margin-top:8px}.rc-recipient-row{border-top:1px solid #e4e9ef;padding:8px 0;display:flex;gap:8px;align-items:center}.rc-recipient-row span{overflow-wrap:anywhere;font-size:12px}.rc-recipient-row small{display:block;color:#617284;font-size:11px}.rc-editor-actions{display:flex;gap:8px;flex-wrap:wrap}.rc-editor-actions button{flex:1;min-width:150px}.rc-editor-actions button:disabled{opacity:.5;cursor:not-allowed}#rcNewsStatus{font-size:13px;min-height:18px;line-height:1.5}
+.rc-preview-card{position:sticky;top:12px}.rc-preview-tabs{display:flex;gap:5px;background:#edf2f7;border-radius:10px;padding:4px;margin-bottom:16px}.rc-preview-tabs button{border:0;background:transparent;padding:10px 6px;flex:1;border-radius:8px;font-weight:600;font-size:12px;color:#53677b;cursor:pointer}.rc-preview-tabs .active{background:#fff;color:#163a61;box-shadow:0 2px 5px #142e4318}
+.rc-preview-app{padding:15px;border:1px solid #d6dde6;border-radius:14px;background:#fff;overflow-wrap:anywhere}.rc-preview-kicker{color:#23639e;font-size:11px;font-weight:700;letter-spacing:.35px;line-height:1.5}.rc-preview-message{padding:12px 0;border-bottom:1px solid #e8edf2}.rc-preview-message img{width:100%;height:auto;border-radius:11px;margin-bottom:12px;display:block}.rc-preview-message img[hidden]{display:none}.rc-preview-message h3{font-size:19px;color:#163a61;margin:4px 0}.rc-preview-message p{white-space:pre-wrap;margin:10px 0;color:#53677b;line-height:1.6;font-size:14px}.rc-preview-message small{color:#617284;font-size:11px}
+.rc-email-subject{display:grid;gap:5px;border:1px solid #d6dde6;border-radius:10px;padding:12px;font-size:12px;margin-bottom:8px;overflow-wrap:anywhere}.rc-email-subject span{color:#617284}.rc-email-subject strong{color:#163a61}#rcNewsEmailFrame{border:1px solid #d6dde6;border-radius:10px;width:100%;height:620px;background:#eef2f6}
+.rc-news-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}.rc-news-history-head h3{color:#163a61;font-size:16px}.rc-news-history-item{padding:16px;margin-bottom:12px;overflow-wrap:anywhere;display:grid;gap:8px}.rc-news-history-item img{display:block;width:100%;max-width:440px;border-radius:10px}.rc-news-history-item p{white-space:pre-wrap;line-height:1.5}.rc-news-metrics{display:flex;gap:6px;flex-wrap:wrap}.rc-news-metrics span{padding:5px 8px;border-radius:7px;background:#edf2f7;font-size:11px;color:#163a61}.rc-news-history-item .btn{justify-self:start}
+@media(max-width:1050px){.rc-editor-grid{grid-template-columns:1fr}.rc-preview-card{position:static}.rc-news-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.rc-editor-card{padding:13px}.rc-news-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-editor-sub{font-size:10px}#rcNewsEmailFrame{height:650px}.rc-editor-actions button{min-width:100%}.rc-news-history-head{flex-wrap:wrap}.rc-preview-app{padding:12px}}
+</style>
+
 </head>
 <body>
 
@@ -473,14 +490,44 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
       <!-- MI CUENTA -->
       <div class="page" id="page-comunicados">
-<h2>Comunicados</h2><p style="margin:8px 0 20px">Mensajes para todos los inversionistas registrados.</p>
-<div class="card" style="padding:20px;max-width:850px">
-<form id="rcNewsForm" style="display:grid;gap:12px">
-<label for="rcNewsTitle">Título</label><input id="rcNewsTitle" required maxlength="120" style="padding:12px;border:1px solid #aab9c8;border-radius:8px;font:inherit;width:100%">
-<label for="rcNewsBody">Mensaje</label><textarea id="rcNewsBody" required maxlength="4000" rows="7" style="padding:12px;border:1px solid #aab9c8;border-radius:8px;font:inherit;width:100%;resize:vertical"></textarea>
-<button type="submit" id="rcNewsSubmit" style="background:#194873;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer">Publicar comunicado</button></form>
-<p id="rcNewsStatus" role="status" style="margin-top:12px"></p></div>
-<h3 style="margin:24px 0 12px">Historial de comunicados</h3><div id="rcNewsList"></div></div>
+ <h2>Comunicados</h2><p class="page-sub">Redacta, revisa y publica mensajes en el portal de inversores. El correo es opcional.</p>
+ <div class="rc-editor-grid">
+  <div class="card rc-editor-card">
+   <h3 class="rc-editor-heading">Nuevo comunicado</h3>
+   <form id="rcNewsForm">
+    <label for="rcNewsTitle">Título</label><input id="rcNewsTitle" required maxlength="120" placeholder="Ej. Informe mensual · Diciembre">
+    <label for="rcNewsBody">Mensaje</label>
+    <div id="rcNewsEmoji" class="rc-emoji" role="group" aria-label="Insertar emoji"></div>
+    <textarea id="rcNewsBody" required maxlength="4000" rows="7" placeholder="Escribe tu comunicado…"></textarea>
+    <div class="rc-editor-sub"><span id="rcNewsChars">0 / 4000</span><span>Los saltos de línea se conservan.</span></div>
+    <div class="rc-editor-section"><h4>Cabecera visual</h4><label for="rcNewsCategory" class="rc-filter-label">Filtrar cabeceras</label><select id="rcNewsCategory"><option value="all">Todas</option><option value="monthly">Meses del año</option><option value="special">Fechas especiales</option><option value="general">Generales</option></select></div>
+    <div id="rcNewsGallery" class="rc-news-gallery" role="group" aria-label="Seleccionar cabecera"></div>
+    <p id="rcNewsHeaderLabel" class="rc-hint">Sin cabecera seleccionada.</p>
+    <div class="rc-recipients">
+      <label class="rc-check"><input type="checkbox" id="rcNewsNotify" checked> Notificar por correo desde mentorycap@gmail.com</label>
+      <div id="rcNewsRecipientBox">
+       <div class="rc-recipients-head"><strong id="rcNewsRecipientCount">Cargando destinatarios…</strong><button type="button" class="btn" id="rcNewsRefreshRecipients">Actualizar</button></div>
+       <p class="rc-hint">Desmarca a quienes no deban recibir este correo, incluidos los inversores retirados. El comunicado seguirá disponible en el portal.</p>
+       <div id="rcNewsRecipients"></div>
+      </div>
+    </div>
+    <div class="rc-editor-actions"><button type="button" class="btn" id="rcNewsTest">Enviar prueba a mi Gmail</button><button type="submit" id="rcNewsSubmit" class="btn accent">Publicar comunicado</button></div>
+    <p id="rcNewsStatus" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+  <aside class="card rc-editor-card rc-preview-card">
+   <h3 class="rc-editor-heading">Vista previa</h3>
+   <div class="rc-preview-tabs" role="group" aria-label="Canal de vista previa"><button type="button" id="rcPreviewApp" class="active">Portal del inversor</button><button type="button" id="rcPreviewEmail">Correo electrónico</button></div>
+   <div id="rcNewsPreviewApp" class="rc-preview-app">
+    <div class="rc-preview-kicker">RC CAPITAL · COMUNICADO DEL GESTOR</div>
+    <article class="rc-preview-message"><img id="rcPreviewHeader" hidden alt="Cabecera" /><h3 id="rcPreviewTitle">Título del comunicado</h3><p id="rcPreviewBody">Aquí aparecerá el texto de tu mensaje.</p><small id="rcPreviewDate"></small></article>
+   </div>
+   <div id="rcNewsPreviewEmail" hidden><div class="rc-email-subject"><span>Asunto</span><strong id="rcPreviewSubject"></strong><span>De: MentoryCap | RC Capital</span></div><iframe id="rcNewsEmailFrame" title="Vista previa del correo" sandbox="" referrerpolicy="no-referrer"></iframe></div>
+   <p class="rc-hint">Vista aproximada del correo: algunas aplicaciones pueden ocultar las imágenes o cambiar los estilos.</p>
+  </aside>
+ </div>
+ <div class="rc-news-history-head"><h3>Historial de comunicados</h3><button class="btn" type="button" id="rcNewsRefreshHistory">Actualizar historial</button></div><div id="rcNewsList"></div>
+</div>
 <div class="page" id="page-micuenta">
         <div class="page-title">Mi Cuenta</div>
         <div class="page-sub">Tus comisiones y retiros como gestor — historial central</div>
@@ -2252,15 +2299,81 @@ setInterval(()=>{
  if(!document.hidden && $('appScreen').style.display==='block' && $('page-dashboard').classList.contains('active')) rcRefreshCentralDashboard();
 },30000);
 
-function rcNewsDate(v){return new Date(v).toLocaleString('es-PA',{timeZone:'America/Panama',dateStyle:'medium',timeStyle:'short'});}
+const RC_NEWS_ASSET='https://bhyftbbohsjivhhjstbb.supabase.co/functions/v1/rc-news-assets/';
+const RC_NEWS_PORTAL='https://rccaccess.github.io/RCCapital/inversores.html';
+const RC_NEWS_KEYS=['none','general','reporte','mercados','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre','navidad','nuevo-ano','patrias','madre','semana-santa','aniversario'];
+function rcNewsEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rcNewsHeader(key){return RC_NEWS_KEYS.includes(key)&&key!=='none'?RC_NEWS_ASSET+key:'';}
+function rcNewsEmail(title,body,key,isTest=false,date=''){
+ const image=rcNewsHeader(key);
+ const safeTitle=rcNewsEscape(title),safeBody=rcNewsEscape(body).replace(/\r?\n/g,'<br>');
+ return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#eef2f6;font-family:Arial,sans-serif;color:#172c40"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#eef2f6"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden"><tr><td style="background:#163a61;padding:20px;color:white;text-align:center"><table role="presentation" align="center" cellspacing="0" cellpadding="0"><tr><td style="padding-right:10px"><img src="'+RC_NEWS_ASSET+'mentorycap" alt="MentoryCap MC" width="52" height="52" style="display:block;border-radius:7px"></td><td style="font-size:21px;text-align:left;font-weight:bold;color:white">MentoryCap<div style="font-size:10px;letter-spacing:2px;margin-top:4px;color:#dfebf4">PARTNERS</div></td><td style="padding-left:16px"><img src="https://rccaccess.github.io/RCCapital/logo.png" alt="RC Capital" width="46" height="46" style="display:block;border-radius:7px;background:white;object-fit:contain"></td></tr></table><div style="font-size:12px;letter-spacing:3px;margin-top:12px">RC CAPITAL</div></td></tr>'+(image?'<tr><td><img src="'+image+'" alt="Cabecera del comunicado" width="600" style="display:block;width:100%;max-width:600px;height:auto"></td></tr>':'')+'<tr><td style="padding:26px 24px">'+(isTest?'<p style="margin:0 0 16px;padding:10px;background:#fff1d6;color:#684400;border-radius:6px;font-size:12px"><b>PRUEBA PRIVADA</b> · No se ha publicado ni enviado a inversores.</p>':'')+'<div style="font-size:11px;color:#23639e;font-weight:bold;letter-spacing:1px">COMUNICADO DEL GESTOR</div><h1 style="font-size:25px;line-height:1.3;margin:12px 0;color:#163a61;overflow-wrap:anywhere">'+safeTitle+'</h1><p style="margin:0 0 22px;color:#687888;font-size:12px">'+rcNewsEscape(date)+'</p><div style="font-size:15px;line-height:1.75;color:#35485b;overflow-wrap:anywhere;word-break:break-word">'+safeBody+'</div><p style="text-align:center;margin:28px 0 8px"><a href="'+RC_NEWS_PORTAL+'" style="display:inline-block;color:white;background:#23639e;border-radius:9px;padding:14px 22px;font-size:14px;font-weight:bold;text-decoration:none">Ir al portal del inversor →</a></p></td></tr><tr><td align="center" style="padding:20px;background:#f4f6f9;color:#61758a;font-size:12px;line-height:1.5">MentoryCap Partners · RC Capital<br>Comunicado para inversores</td></tr></table></td></tr></table></body></html>';
+}
+
+const RC_NEWS_CATALOG=[{"key": "general", "label": "Comunicado"}, {"key": "reporte", "label": "Informe mensual"}, {"key": "mercados", "label": "Perspectiva de mercado"}, {"key": "enero", "label": "Enero"}, {"key": "febrero", "label": "Febrero"}, {"key": "marzo", "label": "Marzo"}, {"key": "abril", "label": "Abril"}, {"key": "mayo", "label": "Mayo"}, {"key": "junio", "label": "Junio"}, {"key": "julio", "label": "Julio"}, {"key": "agosto", "label": "Agosto"}, {"key": "septiembre", "label": "Septiembre"}, {"key": "octubre", "label": "Octubre"}, {"key": "noviembre", "label": "Noviembre"}, {"key": "diciembre", "label": "Diciembre"}, {"key": "navidad", "label": "Felices fiestas"}, {"key": "nuevo-ano", "label": "Feliz Año Nuevo"}, {"key": "patrias", "label": "Fiestas patrias"}, {"key": "madre", "label": "Feliz Día de la Madre"}, {"key": "semana-santa", "label": "Semana Santa"}, {"key": "aniversario", "label": "Celebramos juntos"}];
+const rcN=id=>document.getElementById(id);
+const rcNewsDate=v=>new Date(v).toLocaleString('es-PA',{timeZone:'America/Panama',dateStyle:'medium',timeStyle:'short'})+' · Panamá';
+let rcNewsSelected='none',rcNewsMode='app',rcNewsRecipientRows=[],rcNewsRecipientSelected=new Set(),rcNewsRecipientReady=false,rcNewsBusyAdmin=false,rcNewsListBusy=false,rcNewsFocus='rcNewsBody',rcNewsTestId=null,rcNewsPreviewTimer;
+const rcNewsMonths=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const rcNewsGeneral=['general','reporte','mercados'];
+function rcNewsStatus(message,bad=false){const s=rcN('rcNewsStatus');s.textContent=message;s.style.color=bad?'#a52d2d':'#23639e';}
+function rcNewsDraft(){return {title:rcN('rcNewsTitle').value.trim(),body:rcN('rcNewsBody').value.trim(),key:rcNewsSelected};}
+function rcRenderNewsPreview(){
+ const {title,body,key}=rcNewsDraft(),date=rcNewsDate(new Date()),t=title||'Título del comunicado',b=body||'Aquí aparecerá el texto de tu mensaje.';
+ rcN('rcNewsChars').textContent=rcN('rcNewsBody').value.length+' / 4000';
+ rcN('rcPreviewTitle').textContent=t;rcN('rcPreviewBody').textContent=b;rcN('rcPreviewDate').textContent=date;
+ const image=rcN('rcPreviewHeader'),url=rcNewsHeader(key);image.hidden=!url;if(url&&image.getAttribute('src')!==url)image.src=url;else if(!url)image.removeAttribute('src');
+ rcN('rcPreviewSubject').textContent='RC Capital | '+t;
+ if(rcNewsMode==='email'){clearTimeout(rcNewsPreviewTimer);rcNewsPreviewTimer=setTimeout(()=>{rcN('rcNewsEmailFrame').srcdoc=rcNewsEmail(t,b,key,false,date);},150);}
+}
+function rcSetNewsMode(mode){rcNewsMode=mode;rcN('rcNewsPreviewApp').hidden=mode!=='app';rcN('rcNewsPreviewEmail').hidden=mode!=='email';for(const [id,m] of [['rcPreviewApp','app'],['rcPreviewEmail','email']]){rcN(id).classList.toggle('active',mode===m);rcN(id).setAttribute('aria-pressed',String(mode===m));}rcRenderNewsPreview();}
+function rcRenderNewsGallery(){
+ const filter=rcN('rcNewsCategory').value,wrap=rcN('rcNewsGallery');wrap.replaceChildren();
+ const options=[{key:'none',label:'Sin cabecera'},...RC_NEWS_CATALOG.filter(x=>filter==='all'||(filter==='monthly'&&rcNewsMonths.includes(x.key))||(filter==='general'&&rcNewsGeneral.includes(x.key))||(filter==='special'&&!rcNewsMonths.includes(x.key)&&!rcNewsGeneral.includes(x.key)))];
+ for(const x of options){const btn=document.createElement('button');btn.type='button';btn.className='rc-news-choice';btn.setAttribute('aria-pressed',String(rcNewsSelected===x.key));btn.dataset.key=x.key;
+ if(x.key==='none'){const n=document.createElement('span');n.className='rc-no-banner';n.textContent='Sin imagen';btn.append(n);}else{const img=document.createElement('img');img.alt=x.label;img.loading='lazy';img.src=rcNewsHeader(x.key);btn.append(img);}
+ const label=document.createElement('span');label.textContent=x.label;btn.append(label);
+ btn.addEventListener('click',()=>{rcNewsSelected=x.key;rcN('rcNewsHeaderLabel').textContent='Seleccionada: '+x.label;for(const it of wrap.querySelectorAll('button'))it.setAttribute('aria-pressed',String(it.dataset.key===x.key));rcRenderNewsPreview();});wrap.append(btn);}
+}
+function rcNewsRecipientCount(){rcN('rcNewsRecipientCount').textContent=rcNewsRecipientReady?rcNewsRecipientSelected.size+' de '+rcNewsRecipientRows.length+' destinatarios seleccionados':'Destinatarios no disponibles';}
+async function rcLoadNewsRecipients(){
+ const wrap=rcN('rcNewsRecipients');rcNewsRecipientReady=false;rcNewsRecipientCount();rcN('rcNewsRefreshRecipients').disabled=true;wrap.textContent='Cargando…';
+ try{const {data,error}=await db.rpc('rc_news_recipients');if(error)throw error;const prev=new Set(rcNewsRecipientSelected),had=rcNewsRecipientRows.length>0;rcNewsRecipientRows=data||[];rcNewsRecipientSelected=new Set(rcNewsRecipientRows.filter(r=>!had||prev.has(r.cliente_id)).map(r=>r.cliente_id));rcNewsRecipientReady=true;wrap.replaceChildren();wrap.className='rc-recipient-list';
+ if(!rcNewsRecipientRows.length)wrap.textContent='No hay inversores con cuenta y correo válido.';
+ for(const r of rcNewsRecipientRows){const row=document.createElement('label');row.className='rc-recipient-row';const c=document.createElement('input');c.type='checkbox';c.style.accentColor='#23639e';c.checked=rcNewsRecipientSelected.has(r.cliente_id);c.addEventListener('change',()=>{c.checked?rcNewsRecipientSelected.add(r.cliente_id):rcNewsRecipientSelected.delete(r.cliente_id);rcNewsRecipientCount();});const name=document.createElement('span');name.textContent=r.nombre||'Inversor';const email=document.createElement('small');email.textContent=r.email;name.append(email);row.append(c,name);wrap.append(row);}
+ }catch(e){wrap.textContent='No se pudieron cargar los destinatarios. '+(e.message||'');}finally{rcN('rcNewsRefreshRecipients').disabled=false;rcNewsRecipientCount();}
+}
+function rcNewsSetBusy(busy){rcNewsBusyAdmin=busy;rcN('rcNewsSubmit').disabled=busy;rcN('rcNewsTest').disabled=busy;}
+async function rcCheckNewsTest(){
+ if(!rcNewsTestId)return;
+ const {data,error}=await db.from('rc_news_mail_jobs').select('status,attempts').eq('id',rcNewsTestId).maybeSingle();
+ if(error||!data)return;
+ if(data.status==='sent'){rcNewsStatus('Prueba enviada a mentorycap@gmail.com. Revisa tu bandeja de entrada.');rcNewsTestId=null;}
+ else if(['uncertain','cancelled'].includes(data.status)||(data.status==='failed'&&data.attempts>=6)){rcNewsStatus('No se confirmó el envío de prueba. Revisa Gmail antes de repetirlo.',true);rcNewsTestId=null;}
+}
 async function rcLoadNews(){
- const list=document.getElementById('rcNewsList'); list.textContent='Cargando…';
- try{const {data,error}=await db.from('rc_announcements').select('id,title,body,published_at,is_published').order('published_at',{ascending:false}).limit(100);if(error)throw error;
- list.replaceChildren(); if(!data.length)list.textContent='Todavía no hay comunicados.';
- for(const r of data){const card=document.createElement('div');card.className='card';card.style.cssText='padding:18px;margin-bottom:12px;overflow-wrap:anywhere';
- const h=document.createElement('h3');h.textContent=r.title;const body=document.createElement('p');body.textContent=r.body;body.style.whiteSpace='pre-wrap';body.style.margin='10px 0';const date=document.createElement('p');date.textContent=rcNewsDate(r.published_at)+' · '+(r.is_published?'Publicado':'Retirado');
- const btn=document.createElement('button');btn.type='button';btn.textContent=r.is_published?'Retirar comunicado':'Volver a publicar';btn.style.cssText='margin-top:12px;padding:8px;cursor:pointer';btn.onclick=async()=>{if(!confirm('¿Confirmas el cambio de visibilidad?'))return;btn.disabled=true;try{const {error}=await db.from('rc_announcements').update({is_published:!r.is_published}).eq('id',r.id).select('id').single();if(error)throw error;await rcLoadNews();}catch(e){document.getElementById('rcNewsStatus').textContent=e.message;btn.disabled=false;}};card.append(h,body,date,btn);list.append(card);}
- }catch(e){list.textContent='No se pudieron cargar los comunicados: '+e.message;}}
-document.getElementById('rcNewsForm').addEventListener('submit',async e=>{e.preventDefault();const t=document.getElementById('rcNewsTitle'),b=document.getElementById('rcNewsBody'),s=document.getElementById('rcNewsStatus'),btn=document.getElementById('rcNewsSubmit');if(!t.value.trim()||!b.value.trim())return;if(!confirm('¿Publicar para todos los inversionistas?'))return;btn.disabled=true;try{const {error}=await db.from('rc_announcements').insert({title:t.value.trim(),body:b.value.trim()});if(error)throw error;t.value='';b.value='';s.textContent='Comunicado publicado.';await rcLoadNews();}catch(e){s.textContent='Error: '+e.message;}finally{btn.disabled=false;}});
+ if(rcNewsListBusy)return;rcNewsListBusy=true;
+ const list=rcN('rcNewsList'); if(!list.children.length)list.textContent='Cargando…';
+ if(!rcNewsRecipientReady&&!rcN('rcNewsRefreshRecipients').disabled)rcLoadNewsRecipients();
+ try{const [{data,error},{data:counts,error:countsError}]=await Promise.all([db.from('rc_announcements').select('id,title,body,published_at,is_published,header_key').order('published_at',{ascending:false}).limit(100),db.rpc('rc_news_mail_counts')]);if(error)throw error;
+ const byId=new Map();for(const c of counts||[]){if(!byId.has(c.announcement_id))byId.set(c.announcement_id,{});byId.get(c.announcement_id)[c.status]=Number(c.total);}
+ list.replaceChildren();if(!data.length)list.textContent='Todavía no hay comunicados.';
+ for(const r of data){const card=document.createElement('div');card.className='card rc-news-history-item';
+ const h=document.createElement('h3');h.textContent=r.title;const body=document.createElement('p');body.textContent=r.body;const date=document.createElement('small');date.textContent=rcNewsDate(r.published_at)+' · '+(r.is_published?'Publicado':'Retirado');
+ const url=rcNewsHeader(r.header_key);if(url){const img=document.createElement('img');img.src=url;img.alt='Cabecera del comunicado';img.loading='lazy';card.append(img);}card.append(h,body,date);
+ const m=document.createElement('div');m.className='rc-news-metrics';const c=byId.get(r.id)||{};const n=Object.values(c).reduce((a,b)=>a+b,0);
+ for(const text of countsError?['Estado de correo no disponible']:n?['Destinatarios: '+n,'Enviados: '+(c.sent||0),'En cola: '+((c.pending||0)+(c.sending||0)),'Fallidos/reintento: '+(c.failed||0),'Por verificar: '+(c.uncertain||0),'Cancelados: '+(c.cancelled||0)]:['Sin correo asociado']){const badge=document.createElement('span');badge.textContent=text;m.append(badge);}card.append(m);
+ const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.textContent=r.is_published?'Retirar comunicado':'Volver a publicar';btn.onclick=async()=>{if(!confirm(r.is_published?'¿Retirar del portal? Los correos ya enviados no se pueden recuperar.':'¿Volver a publicar solo en el portal? No se reenviarán correos.'))return;btn.disabled=true;try{const {error}=await db.from('rc_announcements').update({is_published:!r.is_published}).eq('id',r.id).select('id').single();if(error)throw error;await rcLoadNews();}catch(e){rcNewsStatus(e.message,true);btn.disabled=false;}};card.append(btn);list.append(card);}
+ }catch(e){list.textContent='No se pudieron cargar los comunicados: '+e.message;}finally{rcNewsListBusy=false;}
+}
+for(const id of ['rcNewsTitle','rcNewsBody']){rcN(id).addEventListener('input',rcRenderNewsPreview);rcN(id).addEventListener('focus',()=>{rcNewsFocus=id;});}
+for(const emoji of ['📈','📊','📉','📅','💼','💡','📣','✅','⚠️','🤝','🎯','🚀','✨','🎉','🎄','🎆','🇵🇦','❤️','🙏','💙']){const b=document.createElement('button');b.type='button';b.textContent=emoji;b.setAttribute('aria-label','Insertar '+emoji);b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{const t=rcN(rcNewsFocus);const start=t.selectionStart??t.value.length,end=t.selectionEnd??start;if(t.value.length-(end-start)+emoji.length>t.maxLength)return;t.setRangeText(emoji,start,end,'end');t.focus();rcRenderNewsPreview();});rcN('rcNewsEmoji').append(b);}
+rcN('rcNewsCategory').addEventListener('change',rcRenderNewsGallery);rcN('rcPreviewApp').addEventListener('click',()=>rcSetNewsMode('app'));rcN('rcPreviewEmail').addEventListener('click',()=>rcSetNewsMode('email'));
+rcN('rcNewsNotify').addEventListener('change',()=>{rcN('rcNewsRecipientBox').hidden=!rcN('rcNewsNotify').checked;});rcN('rcNewsRefreshRecipients').addEventListener('click',rcLoadNewsRecipients);rcN('rcNewsRefreshHistory').addEventListener('click',()=>{rcLoadNews();rcCheckNewsTest();});
+rcN('rcNewsTest').addEventListener('click',async()=>{if(rcNewsBusyAdmin||!rcN('rcNewsForm').reportValidity())return;const d=rcNewsDraft();if(!d.title||!d.body)return;if(rcNewsTestId){rcNewsStatus('Ya hay una prueba pendiente de confirmación.');return;}if(!confirm('¿Enviar una prueba privada únicamente a mentorycap@gmail.com? No se publicará el comunicado.'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_test_news_mail',{p_title:d.title,p_body:d.body,p_header:d.key});if(error)throw error;rcNewsTestId=data;rcNewsStatus('Prueba en cola. El envío suele comenzar en el próximo minuto.');}catch(e){rcNewsStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
+rcN('rcNewsForm').addEventListener('submit',async e=>{e.preventDefault();if(rcNewsBusyAdmin)return;const d=rcNewsDraft(),notify=rcN('rcNewsNotify').checked;if(!d.title||!d.body)return;if(notify&&!rcNewsRecipientReady){rcNewsStatus('Actualiza primero la lista de destinatarios.',true);return;}const ids=notify?[...rcNewsRecipientSelected]:[];if(notify&&!ids.length){rcNewsStatus('Selecciona destinatarios o desactiva el envío de correo.',true);return;}if(!confirm('¿Publicar para todos los inversores en el portal'+(ids.length?' y enviar '+ids.length+' correos individuales':' sin enviar correo')+'?'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_publish_news',{p_title:d.title,p_body:d.body,p_header:d.key,p_recipients:ids});if(error)throw error;rcN('rcNewsTitle').value='';rcN('rcNewsBody').value='';rcNewsSelected='none';rcN('rcNewsHeaderLabel').textContent='Sin cabecera seleccionada.';rcRenderNewsGallery();rcRenderNewsPreview();rcNewsStatus('Comunicado publicado. '+(data.queued?data.queued+' correos añadidos a la cola.':'No se enviaron correos.'));await rcLoadNews();}catch(e){rcNewsStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
+rcRenderNewsGallery();rcSetNewsMode('app');
+setInterval(()=>{if(!document.hidden&&rcN('appScreen').style.display==='block'&&rcN('page-comunicados').classList.contains('active')){rcLoadNews();rcCheckNewsTest();}},30000);
+
 </script></body>
 </html>
