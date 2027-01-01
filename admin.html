@@ -335,15 +335,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #rcNewsForm{display:grid;gap:10px}#rcNewsTitle,#rcNewsBody,#rcNewsCategory{width:100%;min-width:0;font:inherit;border:1px solid #d6dde6;border-radius:9px;background:#fafbfc;color:#1d2d3c;padding:11px}#rcNewsBody{resize:vertical;line-height:1.6;min-height:145px}
 .rc-emoji{display:flex;flex-wrap:wrap;gap:5px}.rc-emoji button{border:1px solid #d6dde6;background:#fff;border-radius:8px;padding:5px;min-width:32px;min-height:32px;font-size:17px;cursor:pointer}.rc-emoji button:hover{background:#eaf3fb}
 .rc-editor-sub{display:flex;justify-content:space-between;gap:8px;color:#617284;font-size:11px}.rc-editor-section{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.rc-editor-section h4{font-size:14px;color:#163a61;margin-right:auto}.rc-filter-label{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}#rcNewsCategory{width:auto;font-size:12px;padding:7px}
-.rc-news-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:325px;overflow:auto;padding:3px}.rc-news-choice{border:1px solid #d6dde6;border-radius:9px;padding:0;text-align:left;background:#fff;color:#163a61;cursor:pointer;overflow:hidden;font-size:12px;font-weight:600}.rc-news-choice img{width:100%;aspect-ratio:3/1;object-fit:cover;display:block}.rc-news-choice span{display:block;padding:7px 8px}.rc-news-choice[aria-pressed="true"]{outline:2px solid #23639e;border-color:#23639e;background:#e8f1fa}.rc-no-banner{height:auto;aspect-ratio:3/1;display:grid!important;place-content:center;background:#f0f3f7;color:#53677b}
+.rc-news-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;align-items:stretch;gap:12px;max-height:440px;overflow-y:auto;padding:5px;scrollbar-gutter:stable}.rc-news-choice{appearance:none;position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;width:100%;height:auto;border:2px solid #d6dde6;border-radius:11px;padding:0;text-align:left;background:#fff;color:#163a61;cursor:pointer;overflow:hidden;font:600 12px var(--sans);transition:border-color .15s,box-shadow .15s}
+.rc-news-choice img,.rc-news-choice .rc-no-banner{display:block;width:100%;height:auto;min-height:0;aspect-ratio:3/1;object-fit:contain;flex:none;background:#e8edf3}
+.rc-news-choice .rc-no-banner{display:grid;place-content:center;color:#53677b;font-size:12px}
+.rc-news-choice .rc-banner-name{display:flex;align-items:center;min-height:40px;width:100%;padding:7px 8px;line-height:1.3;overflow-wrap:anywhere;flex:1}
+.rc-news-choice:hover{border-color:#8fb3d5;box-shadow:0 3px 8px #163a6115}
+.rc-news-choice[aria-pressed="true"]{border-color:#23639e;box-shadow:0 0 0 2px #a8c2da;background:#eaf3fc}
+.rc-news-choice[aria-pressed="true"]::after{content:"✓";display:grid;place-items:center;position:absolute;right:5px;top:5px;width:23px;height:23px;border-radius:50%;color:#fff;background:#23639e;border:2px solid #fff;font-size:14px;font-weight:800;box-shadow:0 2px 5px #102a4740}
+.rc-news-choice .rc-banner-error{display:grid;place-content:center;width:100%;aspect-ratio:3/1;background:#f3f5f8;color:#617284;text-align:center;font-size:11px;padding:6px}
+.rc-gallery-note{font-size:11px;color:#617284;margin:0}
+
 .rc-hint{font-size:12px;line-height:1.5;color:#617284;margin:3px 0}
 .rc-recipients{border:1px solid #d6dde6;border-radius:12px;padding:13px;background:#f8fafc;min-width:0}.rc-check{display:flex;align-items:center;gap:8px;line-height:1.5}.rc-check input{accent-color:#23639e;width:17px;height:17px;flex:none}.rc-recipients-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 6px;font-size:12px}.rc-recipients-head .btn{min-height:30px;padding:6px 9px}.rc-recipient-list{max-height:170px;overflow:auto;display:grid;gap:5px;margin-top:8px}.rc-recipient-row{border-top:1px solid #e4e9ef;padding:8px 0;display:flex;gap:8px;align-items:center}.rc-recipient-row span{overflow-wrap:anywhere;font-size:12px}.rc-recipient-row small{display:block;color:#617284;font-size:11px}.rc-editor-actions{display:flex;gap:8px;flex-wrap:wrap}.rc-editor-actions button{flex:1;min-width:150px}.rc-editor-actions button:disabled{opacity:.5;cursor:not-allowed}#rcNewsStatus{font-size:13px;min-height:18px;line-height:1.5}
-.rc-preview-card{position:sticky;top:12px}.rc-preview-tabs{display:flex;gap:5px;background:#edf2f7;border-radius:10px;padding:4px;margin-bottom:16px}.rc-preview-tabs button{border:0;background:transparent;padding:10px 6px;flex:1;border-radius:8px;font-weight:600;font-size:12px;color:#53677b;cursor:pointer}.rc-preview-tabs .active{background:#fff;color:#163a61;box-shadow:0 2px 5px #142e4318}
+.rc-preview-card{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-gutter:stable}.rc-preview-tabs{display:flex;gap:5px;background:#edf2f7;border-radius:10px;padding:4px;margin-bottom:16px}.rc-preview-tabs button{border:0;background:transparent;padding:10px 6px;flex:1;border-radius:8px;font-weight:600;font-size:12px;color:#53677b;cursor:pointer}.rc-preview-tabs .active{background:#fff;color:#163a61;box-shadow:0 2px 5px #142e4318}
 .rc-preview-app{padding:15px;border:1px solid #d6dde6;border-radius:14px;background:#fff;overflow-wrap:anywhere}.rc-preview-kicker{color:#23639e;font-size:11px;font-weight:700;letter-spacing:.35px;line-height:1.5}.rc-preview-message{padding:12px 0;border-bottom:1px solid #e8edf2}.rc-preview-message img{width:100%;height:auto;border-radius:11px;margin-bottom:12px;display:block}.rc-preview-message img[hidden]{display:none}.rc-preview-message h3{font-size:19px;color:#163a61;margin:4px 0}.rc-preview-message p{white-space:pre-wrap;margin:10px 0;color:#53677b;line-height:1.6;font-size:14px}.rc-preview-message small{color:#617284;font-size:11px}
-.rc-email-subject{display:grid;gap:5px;border:1px solid #d6dde6;border-radius:10px;padding:12px;font-size:12px;margin-bottom:8px;overflow-wrap:anywhere}.rc-email-subject span{color:#617284}.rc-email-subject strong{color:#163a61}#rcNewsEmailFrame{border:1px solid #d6dde6;border-radius:10px;width:100%;height:620px;background:#eef2f6}
+.rc-email-subject{display:grid;gap:5px;border:1px solid #d6dde6;border-radius:10px;padding:12px;font-size:12px;margin-bottom:8px;overflow-wrap:anywhere}.rc-email-subject span{color:#617284}.rc-email-subject strong{color:#163a61}#rcNewsEmailFrame{border:1px solid #d6dde6;border-radius:10px;width:100%;height:clamp(285px,55vh,620px);background:#eef2f6}
 .rc-news-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}.rc-news-history-head h3{color:#163a61;font-size:16px}.rc-news-history-item{padding:16px;margin-bottom:12px;overflow-wrap:anywhere;display:grid;gap:8px}.rc-news-history-item img{display:block;width:100%;max-width:440px;border-radius:10px}.rc-news-history-item p{white-space:pre-wrap;line-height:1.5}.rc-news-metrics{display:flex;gap:6px;flex-wrap:wrap}.rc-news-metrics span{padding:5px 8px;border-radius:7px;background:#edf2f7;font-size:11px;color:#163a61}.rc-news-history-item .btn{justify-self:start}
-@media(max-width:1050px){.rc-editor-grid{grid-template-columns:1fr}.rc-preview-card{position:static}.rc-news-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.rc-editor-card{padding:13px}.rc-news-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-editor-sub{font-size:10px}#rcNewsEmailFrame{height:650px}.rc-editor-actions button{min-width:100%}.rc-news-history-head{flex-wrap:wrap}.rc-preview-app{padding:12px}}
+
+/* The content area otherwise creates a non-scrolling overflow ancestor, preventing sticky positioning. */
+@media(min-width:1051px){.content:has(#page-comunicados.active){overflow:visible}}
+.rc-editor-card:not(.rc-preview-card){container-type:inline-size;container-name:rcEditor}
+@container rcEditor (max-width:680px){.rc-news-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container rcEditor (max-width:440px){.rc-news-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc-test-panel{margin-top:16px;border-top:1px solid #e4e9ef;padding-top:14px;display:grid;gap:7px}
+.rc-test-panel .btn{display:flex;width:100%;min-height:43px;gap:8px;align-items:center;justify-content:center;border-color:#a8c2da}
+.rc-test-panel #rcNewsTest:disabled{opacity:.55;cursor:not-allowed}
+#rcNewsTestStatus{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:1050px){.rc-editor-grid{grid-template-columns:1fr}.rc-preview-card{position:static;max-height:none;overflow:visible;scrollbar-gutter:auto}}
+
+@media(max-width:560px){.rc-editor-card{padding:13px}.rc-news-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-height:400px;gap:8px}.rc-editor-sub{font-size:10px}#rcNewsEmailFrame{height:480px}.rc-editor-actions button{min-width:100%}.rc-news-history-head{flex-wrap:wrap}.rc-preview-app{padding:12px}}
 </style>
 
 </head>
@@ -501,6 +521,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <textarea id="rcNewsBody" required maxlength="4000" rows="7" placeholder="Escribe tu comunicado…"></textarea>
     <div class="rc-editor-sub"><span id="rcNewsChars">0 / 4000</span><span>Los saltos de línea se conservan.</span></div>
     <div class="rc-editor-section"><h4>Cabecera visual</h4><label for="rcNewsCategory" class="rc-filter-label">Filtrar cabeceras</label><select id="rcNewsCategory"><option value="all">Todas</option><option value="monthly">Meses del año</option><option value="special">Fechas especiales</option><option value="general">Generales</option></select></div>
+    <p class="rc-gallery-note">Selecciona una imagen completa. Desplaza la galería para ver todas las opciones.</p>
     <div id="rcNewsGallery" class="rc-news-gallery" role="group" aria-label="Seleccionar cabecera"></div>
     <p id="rcNewsHeaderLabel" class="rc-hint">Sin cabecera seleccionada.</p>
     <div class="rc-recipients">
@@ -511,7 +532,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
        <div id="rcNewsRecipients"></div>
       </div>
     </div>
-    <div class="rc-editor-actions"><button type="button" class="btn" id="rcNewsTest">Enviar prueba a mi Gmail</button><button type="submit" id="rcNewsSubmit" class="btn accent">Publicar comunicado</button></div>
+    <div class="rc-editor-actions"><button type="submit" id="rcNewsSubmit" class="btn accent">Publicar comunicado</button></div>
     <p id="rcNewsStatus" role="status" aria-live="polite"></p>
    </form>
   </div>
@@ -524,6 +545,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
    </div>
    <div id="rcNewsPreviewEmail" hidden><div class="rc-email-subject"><span>Asunto</span><strong id="rcPreviewSubject"></strong><span>De: MentoryCap | RC Capital</span></div><iframe id="rcNewsEmailFrame" title="Vista previa del correo" sandbox="" referrerpolicy="no-referrer"></iframe></div>
    <p class="rc-hint">Vista aproximada del correo: algunas aplicaciones pueden ocultar las imágenes o cambiar los estilos.</p>
+   <div class="rc-test-panel">
+    <button type="button" class="btn" id="rcNewsTest">✉ Enviar correo de prueba</button>
+    <p class="rc-hint">Solo a mentorycap@gmail.com. No publica el anuncio ni contacta a los inversores.</p>
+    <p id="rcNewsTestStatus" role="status" aria-live="polite"></p>
+   </div>
   </aside>
  </div>
  <div class="rc-news-history-head"><h3>Historial de comunicados</h3><button class="btn" type="button" id="rcNewsRefreshHistory">Actualizar historial</button></div><div id="rcNewsList"></div>
@@ -2331,8 +2357,8 @@ function rcRenderNewsGallery(){
  const filter=rcN('rcNewsCategory').value,wrap=rcN('rcNewsGallery');wrap.replaceChildren();
  const options=[{key:'none',label:'Sin cabecera'},...RC_NEWS_CATALOG.filter(x=>filter==='all'||(filter==='monthly'&&rcNewsMonths.includes(x.key))||(filter==='general'&&rcNewsGeneral.includes(x.key))||(filter==='special'&&!rcNewsMonths.includes(x.key)&&!rcNewsGeneral.includes(x.key)))];
  for(const x of options){const btn=document.createElement('button');btn.type='button';btn.className='rc-news-choice';btn.setAttribute('aria-pressed',String(rcNewsSelected===x.key));btn.dataset.key=x.key;
- if(x.key==='none'){const n=document.createElement('span');n.className='rc-no-banner';n.textContent='Sin imagen';btn.append(n);}else{const img=document.createElement('img');img.alt=x.label;img.loading='lazy';img.src=rcNewsHeader(x.key);btn.append(img);}
- const label=document.createElement('span');label.textContent=x.label;btn.append(label);
+ if(x.key==='none'){const n=document.createElement('span');n.className='rc-no-banner';n.textContent='Sin imagen';btn.append(n);}else{const img=document.createElement('img');img.alt=x.label;img.loading='lazy';img.width=960;img.height=320;img.addEventListener('error',()=>{const n=document.createElement('span');n.className='rc-banner-error';n.textContent='Imagen no disponible';img.replaceWith(n);});img.src=rcNewsHeader(x.key);btn.append(img);}
+ const label=document.createElement('span');label.className='rc-banner-name';label.textContent=x.label;btn.append(label);
  btn.addEventListener('click',()=>{rcNewsSelected=x.key;rcN('rcNewsHeaderLabel').textContent='Seleccionada: '+x.label;for(const it of wrap.querySelectorAll('button'))it.setAttribute('aria-pressed',String(it.dataset.key===x.key));rcRenderNewsPreview();});wrap.append(btn);}
 }
 function rcNewsRecipientCount(){rcN('rcNewsRecipientCount').textContent=rcNewsRecipientReady?rcNewsRecipientSelected.size+' de '+rcNewsRecipientRows.length+' destinatarios seleccionados':'Destinatarios no disponibles';}
@@ -2343,13 +2369,14 @@ async function rcLoadNewsRecipients(){
  for(const r of rcNewsRecipientRows){const row=document.createElement('label');row.className='rc-recipient-row';const c=document.createElement('input');c.type='checkbox';c.style.accentColor='#23639e';c.checked=rcNewsRecipientSelected.has(r.cliente_id);c.addEventListener('change',()=>{c.checked?rcNewsRecipientSelected.add(r.cliente_id):rcNewsRecipientSelected.delete(r.cliente_id);rcNewsRecipientCount();});const name=document.createElement('span');name.textContent=r.nombre||'Inversor';const email=document.createElement('small');email.textContent=r.email;name.append(email);row.append(c,name);wrap.append(row);}
  }catch(e){wrap.textContent='No se pudieron cargar los destinatarios. '+(e.message||'');}finally{rcN('rcNewsRefreshRecipients').disabled=false;rcNewsRecipientCount();}
 }
-function rcNewsSetBusy(busy){rcNewsBusyAdmin=busy;rcN('rcNewsSubmit').disabled=busy;rcN('rcNewsTest').disabled=busy;}
+function rcNewsTestStatus(message,bad=false){const s=rcN('rcNewsTestStatus');s.textContent=message;s.style.color=bad?'#a52d2d':'#23639e';}
+function rcNewsSetBusy(busy){rcNewsBusyAdmin=busy;rcN('rcNewsSubmit').disabled=busy;rcN('rcNewsTest').disabled=busy||!!rcNewsTestId;rcN('rcNewsTest').textContent=rcNewsTestId?'⏳ Prueba en proceso':'✉ Enviar correo de prueba';}
 async function rcCheckNewsTest(){
  if(!rcNewsTestId)return;
  const {data,error}=await db.from('rc_news_mail_jobs').select('status,attempts').eq('id',rcNewsTestId).maybeSingle();
  if(error||!data)return;
- if(data.status==='sent'){rcNewsStatus('Prueba enviada a mentorycap@gmail.com. Revisa tu bandeja de entrada.');rcNewsTestId=null;}
- else if(['uncertain','cancelled'].includes(data.status)||(data.status==='failed'&&data.attempts>=6)){rcNewsStatus('No se confirmó el envío de prueba. Revisa Gmail antes de repetirlo.',true);rcNewsTestId=null;}
+ if(data.status==='sent'){rcNewsTestStatus('Prueba enviada a mentorycap@gmail.com. Revisa tu bandeja de entrada.');rcNewsTestId=null;rcNewsSetBusy(rcNewsBusyAdmin);}
+ else if(['uncertain','cancelled'].includes(data.status)||(data.status==='failed'&&data.attempts>=6)){rcNewsTestStatus('No se confirmó el envío de prueba. Revisa Gmail antes de repetirlo.',true);rcNewsTestId=null;rcNewsSetBusy(rcNewsBusyAdmin);}
 }
 async function rcLoadNews(){
  if(rcNewsListBusy)return;rcNewsListBusy=true;
@@ -2370,11 +2397,10 @@ for(const id of ['rcNewsTitle','rcNewsBody']){rcN(id).addEventListener('input',r
 for(const emoji of ['📈','📊','📉','📅','💼','💡','📣','✅','⚠️','🤝','🎯','🚀','✨','🎉','🎄','🎆','🇵🇦','❤️','🙏','💙']){const b=document.createElement('button');b.type='button';b.textContent=emoji;b.setAttribute('aria-label','Insertar '+emoji);b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{const t=rcN(rcNewsFocus);const start=t.selectionStart??t.value.length,end=t.selectionEnd??start;if(t.value.length-(end-start)+emoji.length>t.maxLength)return;t.setRangeText(emoji,start,end,'end');t.focus();rcRenderNewsPreview();});rcN('rcNewsEmoji').append(b);}
 rcN('rcNewsCategory').addEventListener('change',rcRenderNewsGallery);rcN('rcPreviewApp').addEventListener('click',()=>rcSetNewsMode('app'));rcN('rcPreviewEmail').addEventListener('click',()=>rcSetNewsMode('email'));
 rcN('rcNewsNotify').addEventListener('change',()=>{rcN('rcNewsRecipientBox').hidden=!rcN('rcNewsNotify').checked;});rcN('rcNewsRefreshRecipients').addEventListener('click',rcLoadNewsRecipients);rcN('rcNewsRefreshHistory').addEventListener('click',()=>{rcLoadNews();rcCheckNewsTest();});
-rcN('rcNewsTest').addEventListener('click',async()=>{if(rcNewsBusyAdmin||!rcN('rcNewsForm').reportValidity())return;const d=rcNewsDraft();if(!d.title||!d.body)return;if(rcNewsTestId){rcNewsStatus('Ya hay una prueba pendiente de confirmación.');return;}if(!confirm('¿Enviar una prueba privada únicamente a mentorycap@gmail.com? No se publicará el comunicado.'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_test_news_mail',{p_title:d.title,p_body:d.body,p_header:d.key});if(error)throw error;rcNewsTestId=data;rcNewsStatus('Prueba en cola. El envío suele comenzar en el próximo minuto.');}catch(e){rcNewsStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
+rcN('rcNewsTest').addEventListener('click',async()=>{if(rcNewsBusyAdmin||!rcN('rcNewsForm').reportValidity())return;const d=rcNewsDraft();if(!d.title||!d.body)return;if(rcNewsTestId){rcNewsTestStatus('Ya hay una prueba pendiente de confirmación.');return;}if(!confirm('¿Enviar una prueba privada únicamente a mentorycap@gmail.com? No se publicará el comunicado.'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_test_news_mail',{p_title:d.title,p_body:d.body,p_header:d.key});if(error)throw error;rcNewsTestId=data;rcNewsTestStatus('Prueba en cola. El envío suele comenzar en el próximo minuto.');}catch(e){rcNewsTestStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
 rcN('rcNewsForm').addEventListener('submit',async e=>{e.preventDefault();if(rcNewsBusyAdmin)return;const d=rcNewsDraft(),notify=rcN('rcNewsNotify').checked;if(!d.title||!d.body)return;if(notify&&!rcNewsRecipientReady){rcNewsStatus('Actualiza primero la lista de destinatarios.',true);return;}const ids=notify?[...rcNewsRecipientSelected]:[];if(notify&&!ids.length){rcNewsStatus('Selecciona destinatarios o desactiva el envío de correo.',true);return;}if(!confirm('¿Publicar para todos los inversores en el portal'+(ids.length?' y enviar '+ids.length+' correos individuales':' sin enviar correo')+'?'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_publish_news',{p_title:d.title,p_body:d.body,p_header:d.key,p_recipients:ids});if(error)throw error;rcN('rcNewsTitle').value='';rcN('rcNewsBody').value='';rcNewsSelected='none';rcN('rcNewsHeaderLabel').textContent='Sin cabecera seleccionada.';rcRenderNewsGallery();rcRenderNewsPreview();rcNewsStatus('Comunicado publicado. '+(data.queued?data.queued+' correos añadidos a la cola.':'No se enviaron correos.'));await rcLoadNews();}catch(e){rcNewsStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
 rcRenderNewsGallery();rcSetNewsMode('app');
 setInterval(()=>{if(!document.hidden&&rcN('appScreen').style.display==='block'&&rcN('page-comunicados').classList.contains('active')){rcLoadNews();rcCheckNewsTest();}},30000);
 
 </script></body>
 </html>
-<!-- RC Capital - Deployment 2026-12-31 -->
