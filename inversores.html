@@ -1216,7 +1216,13 @@ body{
   .hero{box-shadow:0 18px 45px rgba(0,0,0,.30);}
 }
 </style>
-<script src="config.js?v=20261001-videos2"></script></head>
+<script src="config.js?v=20261001-videos2"></script><style>
+#rcFollowupInvestorNotice{position:fixed;inset:0;z-index:2147483000;background:#102a4780;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.rc-fi-card{max-width:470px;width:100%;padding:26px;background:white;color:#163a61;border-radius:18px;box-shadow:0 15px 50px #102a4740;display:grid;gap:14px}
+.rc-fi-card h2{font-size:22px;line-height:1.25}.rc-fi-card p{font-size:14px;line-height:1.6;color:#53677b}.rc-fi-card button{width:100%;padding:13px;border:1px solid #23639e;border-radius:10px;background:#23639e;color:#fff;font:600 14px inherit;cursor:pointer}.rc-fi-card button.rc-fi-secondary{background:#fff;color:#163a61;border-color:#d6dde6}.rc-fi-card button:disabled{opacity:.55}
+</style>
+
+</head>
 <body>
 
 <!-- ══ HEADER ══ -->
@@ -2558,6 +2564,7 @@ function verApp(){
 }
 async function salir(){
  if(rcAdminPreview)return;
+ document.getElementById('rcFollowupInvestorNotice')?.remove();
   await db.auth.signOut();
   try { localStorage.removeItem(SESION); } catch(e){}
   cliente = null; S = null; D = null;
@@ -2590,10 +2597,32 @@ async function actualizarEstadoCuenta(manual=false,visibleReturn=false){
 setInterval(()=>actualizarEstadoCuenta(),60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualizarEstadoCuenta(false,true);});
 window.addEventListener("online",()=>actualizarEstadoCuenta());
+async function rcFollowupNotice(cli){
+ if(rcAdminPreview||rcPreviewMode||!cli)return;
+ try{
+  const {data,error}=await db.from('rc_followup').select('key,cycle_start,archived_at').eq('client_id',cli.id).eq('in_scope',true).eq('protected',false).not('archived_at','is',null).limit(1);
+  if(error||cliente!==cli||!data?.length)return;
+  const f=data[0];const existing=await db.from('rc_followup_reactivation').select('id').eq('followup_key',f.key).eq('cycle_start',f.cycle_start).is('resolved_at',null).limit(1);
+  if(existing.error||cliente!==cli)return;
+  const previous=document.getElementById('rcFollowupInvestorNotice');if(previous)previous.remove();
+  const panel=document.createElement('section');panel.id='rcFollowupInvestorNotice';panel.setAttribute('role','region');panel.setAttribute('aria-label','Estado de incorporación');
+  const card=document.createElement('div');card.className='rc-fi-card';
+  const heading=document.createElement('h2');heading.textContent='Tu solicitud está archivada temporalmente';
+  const body=document.createElement('p');body.textContent='Tu cuenta se conserva. Si deseas retomar tu incorporación a RC Capital, solicita la reactivación. No necesitas registrarte nuevamente.';
+  const status=document.createElement('p');status.setAttribute('role','status');
+  const request=document.createElement('button');request.type='button';request.textContent='Solicitar reactivación';
+  if(existing.data?.length){status.textContent='Tu solicitud de reactivación está pendiente de revisión.';request.disabled=true;}
+  request.onclick=async()=>{request.disabled=true;try{const {error}=await db.from('rc_followup_reactivation').insert({followup_key:f.key,cycle_start:f.cycle_start});if(error)throw error;status.textContent='Solicitud enviada. Nuestro equipo revisará tu reactivación.';}catch(e){if(e.code==='23505'){status.textContent='Ya existe una solicitud de reactivación.';}else{status.textContent='No pudimos enviar la solicitud. Intenta nuevamente.';request.disabled=false;}}};
+  const close=document.createElement('button');close.type='button';close.className='rc-fi-secondary';close.textContent='Continuar al portal';close.onclick=()=>panel.remove();
+  card.append(heading,body,request,close,status);panel.append(card);document.body.append(panel);
+ }catch(e){console.warn('Seguimiento no disponible');}
+}
+
 async function cargarReporte(cli, actualizar=false, registrarVisita=!actualizar){
   cliente = cli;
   if(!actualizar){
     reporteAutorizado=false;
+    await rcFollowupNotice(cli);
     if(!rcAdminPreview&&!(await rcOnboarding(cli, db)))return;
     reporteAutorizado=true;
   }
