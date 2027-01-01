@@ -2727,7 +2727,40 @@ $('#gBtn').addEventListener('click', entrar);
 })();
 
 let rcNewsBusy=false;
-async function rcInvestorNews(){const section=document.getElementById('rcNewsSection');if(!section||!reporteAutorizado||rcNewsBusy)return;rcNewsBusy=true;try{const {data,error}=await db.from('rc_announcements').select('title,body,published_at,header_key').eq('is_published',true).order('published_at',{ascending:false}).limit(50);if(error)throw error;if(!reporteAutorizado)return;const latest=document.getElementById('rcNewsLatest'),older=document.getElementById('rcNewsOlder');latest.replaceChildren();older.replaceChildren();section.hidden=!data.length;document.getElementById('rcNewsArchive').hidden=data.length<2;for(const [i,r] of data.entries()){const box=document.createElement('article');box.style.cssText='padding:12px 0;border-bottom:1px solid var(--line-soft)';const h=document.createElement('h3');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.body;p.style.cssText='white-space:pre-wrap;margin:10px 0;color:var(--muted)';const d=document.createElement('small');d.textContent=new Date(r.published_at).toLocaleString('es-PA',{timeZone:'America/Panama',dateStyle:'medium',timeStyle:'short'});const valid=['general','reporte','mercados','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre','navidad','nuevo-ano','patrias','madre','semana-santa','aniversario'];if(valid.includes(r.header_key)){const img=document.createElement('img');img.src='https://bhyftbbohsjivhhjstbb.supabase.co/functions/v1/rc-news-assets/'+r.header_key;img.alt='Cabecera del comunicado';img.loading=i?'lazy':'eager';img.style.cssText='display:block;width:100%;height:auto;border-radius:11px;margin-bottom:12px';img.onerror=()=>img.remove();box.append(img);}h.style.cssText='font-size:19px;line-height:1.35;margin:4px 0';p.style.lineHeight='1.6';box.append(h,p,d);(i?older:latest).append(box);}}catch(e){section.hidden=true;console.error('Comunicados:',e);}finally{rcNewsBusy=false;}}
+// Versioned structured formatting: text is always escaped, tags/styles are generated from allowlists.
+function rcRichEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rcRichRender(body,doc){
+ const fallback=()=>rcRichEscape(body).replace(/\r?\n/g,'<br>');
+ if(!doc||doc.v!==1||!Array.isArray(doc.nodes))return fallback();
+ const allowed=new Set(['div','p','span','strong','em','u','s','ul','ol','li','br','blockquote']);
+ const gap=doc.spacing==='compact'?3:doc.spacing==='wide'?16:8;
+ const margin=[0,12,24].includes(doc.margin)?doc.margin:0;
+ let count=0,chars=0;
+ function walk(node,depth){
+  if(++count>2400||depth>22)throw Error('Formato demasiado complejo');
+  if(typeof node==='string'){chars+=node.length;if(chars>6000)throw Error('Texto demasiado largo');return rcRichEscape(node).replace(/\r?\n/g,'<br>');}
+  if(!node||typeof node!=='object'||!allowed.has(node.t)||!Array.isArray(node.c))throw Error('Formato no válido');
+  if(node.t==='br')return '<br>';
+  const css=[];const tag=node.t;
+  if(['div','p','blockquote'].includes(tag))css.push('margin:0 0 '+gap+'px 0');
+  if(['ul','ol'].includes(tag))css.push('margin:0 0 '+gap+'px 0','padding-left:24px');
+  if(tag==='li')css.push('margin:0 0 3px 0');
+  if(['left','center','right','justify'].includes(node.a))css.push('text-align:'+node.a);
+  if([1,2,3,4].includes(node.ind))css.push('padding-left:'+(node.ind*20)+'px');
+  if([12,14,16,18,20,24].includes(node.sz))css.push('font-size:'+node.sz+'px');
+  if(node.b===true)css.push('font-weight:700');if(node.i===true)css.push('font-style:italic');if(node.u===true)css.push('text-decoration:underline');
+  if(tag==='blockquote'){css.push('border:0');if(![1,2,3,4].includes(node.ind))css.push('padding-left:20px');}
+  const content=node.c.map(x=>walk(x,depth+1)).join('');
+  return '<'+tag+(css.length?' style="'+css.join(';')+'"':'')+'>'+content+'</'+tag+'>';
+ }
+ try{
+  const result=doc.nodes.map(n=>walk(n,0)).join('');
+  if(!result||!chars)return fallback();
+  return '<div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;padding-left:'+margin+'px;padding-right:'+margin+'px">'+result+'</div>';
+ }catch(_){return fallback();}
+}
+
+async function rcInvestorNews(){const section=document.getElementById('rcNewsSection');if(!section||!reporteAutorizado||rcNewsBusy)return;rcNewsBusy=true;try{const {data,error}=await db.from('rc_announcements').select('title,body,published_at,header_key,body_rich').eq('is_published',true).order('published_at',{ascending:false}).limit(50);if(error)throw error;if(!reporteAutorizado)return;const latest=document.getElementById('rcNewsLatest'),older=document.getElementById('rcNewsOlder');latest.replaceChildren();older.replaceChildren();section.hidden=!data.length;document.getElementById('rcNewsArchive').hidden=data.length<2;for(const [i,r] of data.entries()){const box=document.createElement('article');box.style.cssText='padding:12px 0;border-bottom:1px solid var(--line-soft)';const h=document.createElement('h3');h.textContent=r.title;const p=document.createElement('div');p.className='rc-rendered-rich';p.innerHTML=rcRichRender(r.body,r.body_rich);p.style.cssText='margin:10px 0;color:var(--muted);overflow-wrap:anywhere';const d=document.createElement('small');d.textContent=new Date(r.published_at).toLocaleString('es-PA',{timeZone:'America/Panama',dateStyle:'medium',timeStyle:'short'});const valid=['general','reporte','mercados','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre','navidad','nuevo-ano','patrias','madre','semana-santa','aniversario'];if(valid.includes(r.header_key)){const img=document.createElement('img');img.src='https://bhyftbbohsjivhhjstbb.supabase.co/functions/v1/rc-news-assets/'+r.header_key;img.alt='Cabecera del comunicado';img.loading=i?'lazy':'eager';img.style.cssText='display:block;width:100%;height:auto;border-radius:11px;margin-bottom:12px';img.onerror=()=>img.remove();box.append(img);}h.style.cssText='font-size:19px;line-height:1.35;margin:4px 0';p.style.lineHeight='1.6';box.append(h,p,d);(i?older:latest).append(box);}}catch(e){section.hidden=true;console.error('Comunicados:',e);}finally{rcNewsBusy=false;}}
 setInterval(()=>{if(!document.hidden)rcInvestorNews();},60000);
 </script>
 </body>
