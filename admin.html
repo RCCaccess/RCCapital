@@ -366,6 +366,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:560px){.rc-editor-card{padding:13px}.rc-news-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-height:400px;gap:8px}.rc-editor-sub{font-size:10px}#rcNewsEmailFrame{height:480px}.rc-editor-actions button{min-width:100%}.rc-news-history-head{flex-wrap:wrap}.rc-preview-app{padding:12px}}
 </style>
 
+<style>
+.rc-f-panel{padding:22px;margin:20px 0 26px}.rc-f-head,.rc-f-preview{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.rc-f-head h3{font-size:19px;color:#163a61;margin:0 0 5px}.rc-f-head p,.rc-f-muted{font-size:12px;color:#617284;line-height:1.5}.rc-f-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0}.rc-f-kpi{border:1px solid #d6dde6;border-radius:12px;padding:13px;background:#f8fafc;display:grid;gap:8px}.rc-f-kpi span{font-size:11px;color:#53677b}.rc-f-kpi strong{font-size:25px;color:#163a61;font-variant-numeric:tabular-nums}.rc-f-controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.rc-f-controls label{flex:1;min-width:150px;display:grid;gap:5px;font-size:12px;color:#53677b;font-weight:600}.rc-f-controls input,.rc-f-controls select{width:100%;padding:10px;border:1px solid #d6dde6;border-radius:9px;background:#fff;color:#163a61;font:inherit}.rc-f-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0;max-height:640px;overflow:auto;padding:2px}.rc-f-card{background:#fff;border:1px solid #d6dde6;border-radius:12px;padding:14px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}.rc-f-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}.rc-f-card-head h4{font-size:15px;color:#163a61;margin:0 0 5px}.rc-f-badge{background:#e8eff7;color:#23639e;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:700}.rc-f-onboarding{background:#fff4dd;color:#895812}.rc-f-capital_recorded,.rc-f-protected{background:#e2f3eb;color:#19704e}.rc-f-archived{background:#eef0f3;color:#53677b}.rc-f-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rc-f-meta div{display:grid;gap:3px}.rc-f-meta span{color:#617284;font-size:11px}.rc-f-meta strong{color:#163a61;font-size:12px;font-weight:600}.rc-f-actions{display:flex;gap:7px;flex-wrap:wrap}.rc-f-actions .btn{font-size:11px;min-height:32px;padding:6px 9px}.rc-f-alert{background:#fff1d8;color:#895812;padding:9px;border-radius:8px;font-size:12px}.rc-f-card details{font-size:12px;color:#53677b}.rc-f-card ul{padding-left:18px;margin-top:8px}.rc-f-preview{padding-top:15px;border-top:1px solid #e4e9ef;margin-top:15px}.rc-f-preview strong{color:#163a61}.rc-f-dashboard{margin:20px 0;padding:18px}.rc-f-dashboard h3{font-size:16px;color:#163a61}@media(max-width:560px){.rc-f-panel{padding:13px}.rc-f-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-f-list{max-height:850px}.rc-f-kpi{padding:10px}.rc-f-meta{grid-template-columns:1fr 1fr}}
+</style>
+
 </head>
 <body>
 
@@ -433,7 +437,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <!-- DASHBOARD -->
       <div class="page" id="page-ingresos">
  <div class="requests-head"><div><div class="page-title">Solicitudes</div><p class="page-sub">Revisa ingresos y movimientos. Incluye solicitudes e invitaciones manuales, organizadas por estado.</p></div><button class="btn" onclick="loadIngresos()">↻ Actualizar</button></div>
- <div class="request-tabs" role="tablist" aria-label="Estado de solicitudes">
+ <section class="card rc-f-panel" aria-labelledby="rcFollowupHeading">
+ <div class="rc-f-head"><div><h3 id="rcFollowupHeading">Incorporación de inversores</h3><p>Seguimiento administrativo · Plazo de 30 días desde la aprobación o reactivación.</p></div><button class="btn" type="button" id="rcFollowupRefresh">Actualizar seguimiento</button></div>
+ <div id="rcFollowupStats" class="rc-f-stats"></div>
+ <div class="rc-f-controls"><label>Mostrar<select id="rcFollowupFilter"><option value="all">Todos los expedientes</option><option value="received">Solicitudes recibidas</option><option value="onboarding">En incorporación</option><option value="capital_pending">Pendiente de capitalización</option><option value="capital_recorded">Capital registrado</option><option value="archived">Archivadas</option><option value="protected">Historial protegido</option><option value="reactivation">Reactivación solicitada</option></select></label><label>Buscar<input id="rcFollowupSearch" placeholder="Nombre o correo"></label></div>
+ <p id="rcFollowupReactivationCount" class="rc-f-muted"></p>
+ <div id="rcFollowupList" class="rc-f-list" aria-live="polite"><p>Cargando expedientes…</p></div>
+ <p id="rcFollowupStatus" class="rc-f-muted" role="status"></p>
+ <div class="rc-f-preview"><div><strong>Recordatorios por correo</strong><p class="rc-f-muted">Días 3, 7, 15, 25 y 30. Los expedientes con evidencia de capital o broker quedan protegidos.</p><p id="rcFollowupTestStatus" role="status" class="rc-f-muted"></p></div><button class="btn" type="button" id="rcFollowupTest">Enviar prueba privada</button></div>
+</section>
+
+<div class="request-tabs" role="tablist" aria-label="Estado de solicitudes">
   <button class="btn active" role="tab" aria-selected="true" data-request-state="pendiente" onclick="rcSetRequestState('pendiente')">Pendientes <span id="reqCount-pendiente"></span></button>
   <button class="btn" role="tab" aria-selected="false" data-request-state="aprobada" onclick="rcSetRequestState('aprobada')">Aprobadas <span id="reqCount-aprobada"></span></button>
   <button class="btn" role="tab" aria-selected="false" data-request-state="rechazada" onclick="rcSetRequestState('rechazada')">Rechazadas <span id="reqCount-rechazada"></span></button>
@@ -446,7 +460,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <div class="page-title">Dashboard</div>
         <div class="page-sub">Panorama general del fondo</div><p id="dashCentralStatus" role="status" style="margin-bottom:16px;color:var(--muted)">Sincronizando historial central…</p>
 
-        <!-- KEY METRICS -->
+        <div class="card rc-f-dashboard"><h3>Incorporación de inversores</h3><div id="rcFollowupDashboardStats" class="rc-f-stats"></div><p class="rc-f-muted">Capital registrado indica un depósito histórico, no el balance actual.</p><button class="btn" type="button" onclick="showPage('ingresos');loadIngresos()">Ver seguimiento</button></div>
+<!-- KEY METRICS -->
         <div class="rc-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px;">
           <div style="background:#fff;border:1px solid #D6DDE6;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(20,22,27,.07);">
             <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5A6675;margin-bottom:8px;">AUM Total</div>
@@ -894,7 +909,8 @@ function showPage(name, el){
   const selected=el||document.querySelector('.nav-item[data-page="'+name+'"]');
   if(selected) selected.classList.add('active');
   rcSetAdminMenu(false);
-  if(name==='dashboard') rcRefreshCentralDashboard();
+  if(name==='dashboard'){rcRefreshCentralDashboard();rcFLoad();}
+  if(name==='ingresos')rcFLoad().then(rcFTestHistory);
   if(name==='reportes') mcLoadCloud();
   if(name==='comunicados') rcLoadNews();
   if(name==='micuenta'){if(lastConsolidatedCSV)mcProcessCSV(lastConsolidatedCSV);mcLoadCloud();}
@@ -908,6 +924,7 @@ async function loadAll(){
   await loadIngresos();
   await mcLoadCloud();
   await updateDashboard();
+  await rcFLoad();
 }
 
 let contractReceipts=new Map(),contractReceiptsError=false,contractMailJobs=new Map();
@@ -2402,5 +2419,78 @@ rcN('rcNewsForm').addEventListener('submit',async e=>{e.preventDefault();if(rcNe
 rcRenderNewsGallery();rcSetNewsMode('app');
 setInterval(()=>{if(!document.hidden&&rcN('appScreen').style.display==='block'&&rcN('page-comunicados').classList.contains('active')){rcLoadNews();rcCheckNewsTest();}},30000);
 
-</script></body>
+</script><script>
+const rcF=id=>document.getElementById(id);
+const rcFLabels={received:'Solicitud recibida',onboarding:'En incorporación',capital_pending:'Pendiente de capitalización',capital_recorded:'Capital registrado',protected:'Historial protegido',archived:'Archivada'};
+const rcFDate=v=>v?new Date(v).toLocaleString('es-PA',{timeZone:'America/Panama',dateStyle:'medium',timeStyle:'short'}):'Sin registro';
+let rcFData=[],rcFRequests=[],rcFJobs=[],rcFLoading=false,rcFFilter='all';
+function rcFEl(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function rcFStage(r){return r.archived_at&&!r.protected?'archived':r.stage;}
+function rcFStatus(text,bad=false){const e=rcF('rcFollowupStatus');e.textContent=text;e.style.color=bad?'#a52d2d':'#23639e';}
+function rcFRender(){
+ const counts=Object.fromEntries(Object.keys(rcFLabels).map(k=>[k,0]));
+ for(const r of rcFData)counts[rcFStage(r)]++;
+ for(const id of ['rcFollowupStats','rcFollowupDashboardStats']){
+  const el=rcF(id);if(!el)continue;el.replaceChildren();
+  for(const k of ['received','onboarding','capital_pending','capital_recorded','archived','protected']){
+   const c=rcFEl('div',undefined,'rc-f-kpi');c.append(rcFEl('span',rcFLabels[k]),rcFEl('strong',String(counts[k])));el.append(c);
+  }
+ }
+ const pending=rcFRequests.filter(x=>!x.resolved_at).length;
+ rcF('rcFollowupReactivationCount').textContent=pending+' solicitud'+(pending===1?'':'es')+' de reactivación pendiente'+(pending===1?'':'s');
+ const wrap=rcF('rcFollowupList');wrap.replaceChildren();
+ const query=rcF('rcFollowupSearch').value.trim().toLowerCase();
+ const list=rcFData.filter(r=>(rcFFilter==='all'||rcFStage(r)===rcFFilter||(rcFFilter==='reactivation'&&rcFRequests.some(x=>x.followup_key===r.key&&!x.resolved_at)))&&(!query||(r.name+' '+r.email).toLowerCase().includes(query)));
+ if(!list.length){wrap.append(rcFEl('p','No hay expedientes en esta vista.','rc-f-muted'));return;}
+ for(const r of list){
+  const status=rcFStage(r),req=rcFRequests.find(x=>x.followup_key===r.key&&!x.resolved_at),jobs=rcFJobs.filter(x=>x.followup_key===r.key&&!x.is_test);
+  const card=rcFEl('article',undefined,'rc-f-card');
+  const hd=rcFEl('div',undefined,'rc-f-card-head'),name=rcFEl('div');name.append(rcFEl('h4',r.name),rcFEl('p',r.email,'rc-f-muted'));
+  hd.append(name,rcFEl('span',rcFLabels[status],'rc-f-badge rc-f-'+status));card.append(hd);
+  const meta=rcFEl('div',undefined,'rc-f-meta');
+  const add=(k,v)=>{const x=rcFEl('div');x.append(rcFEl('span',k),rcFEl('strong',v));meta.append(x);};
+  add('Registro',rcFDate(r.source_created_at));add('Última visita al dashboard',rcFDate(r.last_visit_at));add('Contrato',r.contract_signed?'Aceptado (alguna versión)':'Sin aceptación registrada');
+  add('Broker',r.broker_registered?'Registro indicado':'Sin registro confirmado');
+  if(status==='onboarding'||status==='archived'){const until=new Date(new Date(r.cycle_start).getTime()+30*86400000);const remaining=Math.max(0,Math.ceil((until-Date.now())/86400000));add('Plazo',status==='archived'?'Archivada el '+rcFDate(r.archived_at):remaining+' días · '+rcFDate(until));}
+  if(r.protected)add('Protección','Excluido del archivo');
+  add('Recordatorios',r.reminders_paused?'Pausados':jobs.filter(j=>j.status==='sent').length+' enviados');
+  card.append(meta);
+  if(req)card.append(rcFEl('p','Solicitó reactivación: '+rcFDate(req.requested_at),'rc-f-alert'));
+  if(jobs.length){const details=rcFEl('details');details.append(rcFEl('summary','Historial de recordatorios'));const ul=rcFEl('ul');const names={pending:'En cola',sending:'Enviando',sent:'Enviado',failed:'Fallido',uncertain:'Por verificar',cancelled:'Cancelado'};for(const j of jobs)ul.append(rcFEl('li','Día '+j.milestone+' · '+(names[j.status]||j.status)+' · '+rcFDate(j.sent_at||j.created_at)));details.append(ul);card.append(details);}
+  const actions=rcFEl('div',undefined,'rc-f-actions');
+  const btn=(label,action)=>{const b=rcFEl('button',label,'btn');b.type='button';b.onclick=()=>rcFAction(r,action,b);actions.append(b);};
+  if(status==='archived')btn('Reactivar · 30 días','reactivate');
+  else if(status==='onboarding'&&!r.protected){btn('Extender 30 días','extend');btn('Archivar','archive');}
+  if(status==='onboarding'||status==='archived')btn(r.reminders_paused?'Reanudar recordatorios':'Pausar recordatorios',r.reminders_paused?'resume':'pause');
+  if(actions.children.length)card.append(actions);wrap.append(card);
+ }
+}
+async function rcFLoad(){
+ if(rcFLoading)return;rcFLoading=true;rcFStatus('Sincronizando expedientes…');
+ try{
+ const results=await Promise.all([db.from('rc_followup').select('key,name,email,source_created_at,cycle_start,stage,protected,contract_signed,broker_registered,last_visit_at,archived_at,reminders_paused').eq('in_scope',true).order('source_created_at',{ascending:false}),db.from('rc_followup_reactivation').select('id,followup_key,requested_at,resolved_at').is('resolved_at',null),db.from('rc_followup_mail_jobs').select('id,followup_key,milestone,is_test,status,created_at,sent_at').order('created_at',{ascending:false}).limit(500)]);
+ for(const r of results)if(r.error)throw r.error;
+ [rcFData,rcFRequests,rcFJobs]=results.map(r=>r.data||[]);rcFRender();rcFStatus('Actualizado '+rcFDate(new Date())+' · hora de Panamá');
+ }catch(e){rcFStatus('No se pudo cargar seguimiento: '+e.message,true);}finally{rcFLoading=false;}
+}
+async function rcFAction(r,action,b){
+ const messages={archive:'¿Archivar administrativamente esta solicitud? No se elimina su cuenta, no se bloquea el portal ni se modifica el capital.',reactivate:'¿Reactivar la solicitud e iniciar un nuevo plazo de 30 días?',extend:'¿Reiniciar el plazo a 30 días?',pause:'¿Pausar los correos de seguimiento? El plazo de incorporación no cambia.',resume:'¿Reanudar el seguimiento por correo?'};
+ if(!confirm(messages[action]))return;
+ b.disabled=true;
+ try{const {error}=await db.rpc('rc_followup_admin_action',{p_key:r.key,p_action:action});if(error)throw error;await rcFLoad();}catch(e){rcFStatus(e.message,true);b.disabled=false;}
+}
+async function rcFTest(){
+ const b=rcF('rcFollowupTest');if(!confirm('¿Enviar un ejemplo privado del recordatorio de incorporación únicamente a mentorycap@gmail.com?'))return;
+ b.disabled=true;
+ try{const {error}=await db.from('rc_followup_mail_jobs').insert({milestone:3,is_test:true});if(error)throw error;rcF('rcFollowupTestStatus').textContent='Prueba en cola; consulta Gmail o actualiza el estado.';await rcFLoad();}catch(e){rcF('rcFollowupTestStatus').textContent=e.message;}finally{b.disabled=false;}
+}
+function rcFTestHistory(){
+ const j=rcFJobs.find(x=>x.is_test);if(j)rcF('rcFollowupTestStatus').textContent='Última prueba: '+({sent:'enviada a Gmail',pending:'en cola',sending:'enviando',failed:'fallida',uncertain:'requiere comprobar Gmail',cancelled:'cancelada'}[j.status]||j.status)+' · '+rcFDate(j.sent_at||j.created_at);
+}
+rcF('rcFollowupRefresh').onclick=async()=>{await rcFLoad();rcFTestHistory();};rcF('rcFollowupTest').onclick=rcFTest;
+rcF('rcFollowupFilter').onchange=e=>{rcFFilter=e.target.value;rcFRender();};rcF('rcFollowupSearch').oninput=rcFRender;
+setInterval(()=>{if(!document.hidden&&document.getElementById('appScreen').style.display==='block'&&document.getElementById('page-ingresos').classList.contains('active')){rcFLoad().then(rcFTestHistory);}},60000);
+
+</script>
+</body>
 </html>
