@@ -331,6 +331,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <style>
 .rc-editor-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:18px;align-items:start;margin:18px 0 24px}
+.rc-editor-grid.rc-preview-hidden{grid-template-columns:minmax(0,1fr)}
+#rcNewsPreviewPanel[hidden]{display:none!important}
+.rc-news-compose-head,.rc-news-preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.rc-news-compose-head .rc-editor-heading,.rc-news-preview-head .rc-editor-heading{margin:0}
+#rcNewsTogglePreview,#rcNewsHidePreview{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 12px;font-size:12px;color:#163a61;white-space:nowrap}
+#rcNewsTogglePreview svg,#rcNewsHidePreview svg{flex:none}
+#rcNewsPreviewPanel,#rcNewsTogglePreview{scroll-margin-top:90px}
+@media(max-width:560px){#rcNewsTogglePreview,#rcNewsHidePreview{min-height:44px}}
 .rc-editor-card{padding:20px;min-width:0}.rc-editor-heading{font-size:17px;color:#163a61;margin:0 0 17px}
 #rcNewsForm{display:grid;gap:10px}#rcNewsTitle,#rcNewsBody,#rcNewsCategory{width:100%;min-width:0;font:inherit;border:1px solid #d6dde6;border-radius:9px;background:#fafbfc;color:#1d2d3c;padding:11px}#rcNewsBody{resize:vertical;line-height:1.6;min-height:145px}
 .rc-emoji{display:flex;flex-wrap:wrap;gap:5px}.rc-emoji button{border:1px solid #d6dde6;background:#fff;border-radius:8px;padding:5px;min-width:32px;min-height:32px;font-size:17px;cursor:pointer}.rc-emoji button:hover{background:#eaf3fb}
@@ -368,6 +376,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <style>
 .rc-f-panel{padding:22px;margin:20px 0 26px}.rc-f-head,.rc-f-preview{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.rc-f-head h3{font-size:19px;color:#163a61;margin:0 0 5px}.rc-f-head p,.rc-f-muted{font-size:12px;color:#617284;line-height:1.5}.rc-f-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0}.rc-f-kpi{border:1px solid #d6dde6;border-radius:12px;padding:13px;background:#f8fafc;display:grid;gap:8px}.rc-f-kpi span{font-size:11px;color:#53677b}.rc-f-kpi strong{font-size:25px;color:#163a61;font-variant-numeric:tabular-nums}.rc-f-controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.rc-f-controls label{flex:1;min-width:150px;display:grid;gap:5px;font-size:12px;color:#53677b;font-weight:600}.rc-f-controls input,.rc-f-controls select{width:100%;padding:10px;border:1px solid #d6dde6;border-radius:9px;background:#fff;color:#163a61;font:inherit}.rc-f-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0;max-height:640px;overflow:auto;padding:2px}.rc-f-card{background:#fff;border:1px solid #d6dde6;border-radius:12px;padding:14px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}.rc-f-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}.rc-f-card-head h4{font-size:15px;color:#163a61;margin:0 0 5px}.rc-f-badge{background:#e8eff7;color:#23639e;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:700}.rc-f-onboarding{background:#fff4dd;color:#895812}.rc-f-capital_recorded,.rc-f-protected{background:#e2f3eb;color:#19704e}.rc-f-archived{background:#eef0f3;color:#53677b}.rc-f-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rc-f-meta div{display:grid;gap:3px}.rc-f-meta span{color:#617284;font-size:11px}.rc-f-meta strong{color:#163a61;font-size:12px;font-weight:600}.rc-f-actions{display:flex;gap:7px;flex-wrap:wrap}.rc-f-actions .btn{font-size:11px;min-height:32px;padding:6px 9px}.rc-f-alert{background:#fff1d8;color:#895812;padding:9px;border-radius:8px;font-size:12px}.rc-f-card details{font-size:12px;color:#53677b}.rc-f-card ul{padding-left:18px;margin-top:8px}.rc-f-preview{padding-top:15px;border-top:1px solid #e4e9ef;margin-top:15px}.rc-f-preview strong{color:#163a61}.rc-f-dashboard{margin:20px 0;padding:18px}.rc-f-dashboard h3{font-size:16px;color:#163a61}@media(max-width:560px){.rc-f-panel{padding:13px}.rc-f-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-f-list{max-height:850px}.rc-f-kpi{padding:10px}.rc-f-meta{grid-template-columns:1fr 1fr}}
+</style>
+
+<style>
+.rc-rich-tools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px;border:1px solid #d6dde6;border-radius:10px;background:#f2f6fa}
+.rc-rich-group{display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding-right:6px;border-right:1px solid #d6dde6}
+.rc-rich-group:last-child{border:0}
+.rc-rich-tools button{display:grid;place-items:center;width:34px;height:34px;border:1px solid transparent;border-radius:7px;background:#fff;color:#163a61;font:600 15px var(--sans);cursor:pointer}
+.rc-rich-tools button:hover,.rc-rich-tools button[aria-pressed="true"]{background:#dcecfb;border-color:#a8c2da}.rc-rich-tools select{border:1px solid #d6dde6;border-radius:7px;background:#fff;padding:6px;color:#163a61;font:inherit;font-size:12px}.rc-rich-select-label,.rc-rich-layout label{font-size:11px!important}
+.rc-rich-layout{flex-basis:100%;gap:8px;padding-top:4px;border:0}
+#rcNewsRich{min-height:205px;max-height:600px;overflow:auto;background:#fff;border:1px solid #d6dde6;border-radius:10px;padding:12px;line-height:1.65;font-size:14px;color:#163a61;white-space:pre-wrap;overflow-wrap:anywhere;--rc-rich-gap:8px}
+#rcNewsRich:focus{outline:2px solid #a8c2da;border-color:#23639e}
+#rcNewsRich:empty:before{content:attr(data-placeholder);color:#8191a3;pointer-events:none}
+#rcNewsRich div,#rcNewsRich p{margin:0 0 var(--rc-rich-gap)}
+#rcNewsRich ul,#rcNewsRich ol,.rc-rendered-rich ul,.rc-rendered-rich ol{padding-left:24px;list-style-position:outside}
+#rcNewsRich blockquote{margin:0 0 var(--rc-rich-gap);padding-left:20px;border:0}
+#rcNewsBody[hidden]{display:none!important}.rc-rendered-rich{white-space:normal;overflow-wrap:anywhere;line-height:1.65}
+.rc-preview-message .rc-rendered-rich{font-size:14px;color:#53677b;margin:10px 0}
+@media(max-width:560px){.rc-rich-tools button{width:32px;height:35px}.rc-rich-layout{gap:6px}#rcNewsRich{font-size:16px}}
 </style>
 
 </head>
@@ -526,14 +552,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <!-- MI CUENTA -->
       <div class="page" id="page-comunicados">
  <h2>Comunicados</h2><p class="page-sub">Redacta, revisa y publica mensajes en el portal de inversores. El correo es opcional.</p>
- <div class="rc-editor-grid">
+ <div class="rc-editor-grid" id="rcNewsEditorGrid">
   <div class="card rc-editor-card">
-   <h3 class="rc-editor-heading">Nuevo comunicado</h3>
+   <div class="rc-news-compose-head"><h3 class="rc-editor-heading">Nuevo comunicado</h3><button type="button" class="btn" id="rcNewsTogglePreview" aria-controls="rcNewsPreviewPanel" aria-expanded="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="rcNewsToggleLabel">Ocultar vista previa</span></button></div>
    <form id="rcNewsForm">
     <label for="rcNewsTitle">Título</label><input id="rcNewsTitle" required maxlength="120" placeholder="Ej. Informe mensual · Diciembre">
-    <label for="rcNewsBody">Mensaje</label>
+    <label for="rcNewsRich">Mensaje</label>
     <div id="rcNewsEmoji" class="rc-emoji" role="group" aria-label="Insertar emoji"></div>
-    <textarea id="rcNewsBody" required maxlength="4000" rows="7" placeholder="Escribe tu comunicado…"></textarea>
+    <div id="rcRichTools" class="rc-rich-tools" role="toolbar" aria-label="Formato de texto">
+ <div class="rc-rich-group">
+  <button type="button" data-command="bold" aria-label="Negrita" title="Negrita (Ctrl/Cmd+B)" aria-pressed="false"><strong>N</strong></button>
+  <button type="button" data-command="italic" aria-label="Cursiva" title="Cursiva" aria-pressed="false"><em>C</em></button>
+  <button type="button" data-command="underline" aria-label="Subrayar" title="Subrayado" aria-pressed="false"><u>S</u></button>
+  <button type="button" data-command="strikeThrough" aria-label="Tachar" title="Tachado" aria-pressed="false"><s>T</s></button>
+ </div>
+ <div class="rc-rich-group">
+  <label class="rc-rich-select-label" for="rcRichSize">Tamaño</label><select id="rcRichSize" title="Tamaño del texto"><option value="2">Pequeño</option><option value="3" selected>Normal</option><option value="4">Mediano</option><option value="5">Grande</option><option value="7">Título</option></select>
+ </div>
+ <div class="rc-rich-group">
+  <button type="button" data-command="justifyLeft" title="Alinear a la izquierda" aria-label="Alinear a la izquierda" aria-pressed="false"><svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></svg></button>
+  <button type="button" data-command="justifyCenter" title="Centrar" aria-label="Centrar" aria-pressed="false"><svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M7 10h10M4 15h16M7 20h10"/></svg></button>
+  <button type="button" data-command="justifyRight" title="Alinear a la derecha" aria-label="Alinear a la derecha" aria-pressed="false"><svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M10 10h10M4 15h16M10 20h10"/></svg></button>
+  <button type="button" data-command="justifyFull" title="Justificar" aria-label="Justificar" aria-pressed="false"><svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 10h16M4 15h16M4 20h16"/></svg></button>
+ </div>
+ <div class="rc-rich-group">
+  <button type="button" data-command="insertUnorderedList" title="Viñetas" aria-label="Viñetas" aria-pressed="false">☷</button>
+  <button type="button" data-command="insertOrderedList" title="Lista numerada" aria-label="Lista numerada" aria-pressed="false">1≡</button>
+  <button type="button" data-command="outdent" title="Reducir sangría" aria-label="Reducir sangría">⇤</button>
+  <button type="button" data-command="indent" title="Aumentar sangría" aria-label="Aumentar sangría">⇥</button>
+ </div>
+ <div class="rc-rich-group">
+  <button type="button" data-command="undo" title="Deshacer" aria-label="Deshacer">↶</button>
+  <button type="button" data-command="redo" title="Rehacer" aria-label="Rehacer">↷</button>
+  <button type="button" data-command="removeFormat" title="Quitar formato de selección" aria-label="Quitar formato">Tx</button>
+ </div>
+ <div class="rc-rich-group rc-rich-layout">
+  <label for="rcRichSpacing">Espacio entre párrafos</label><select id="rcRichSpacing"><option value="compact">Compacto</option><option value="normal" selected>Normal</option><option value="wide">Amplio</option></select>
+  <label for="rcRichMargin">Márgenes laterales</label><select id="rcRichMargin"><option value="0" selected>Normal</option><option value="12">Medio</option><option value="24">Amplio</option></select>
+ </div>
+</div>
+<div id="rcNewsRich" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensaje del comunicado" data-placeholder="Escribe tu comunicado…" spellcheck="true"></div>
+<textarea id="rcNewsBody" hidden aria-hidden="true" tabindex="-1"></textarea>
+
     <div class="rc-editor-sub"><span id="rcNewsChars">0 / 4000</span><span>Los saltos de línea se conservan.</span></div>
     <div class="rc-editor-section"><h4>Cabecera visual</h4><label for="rcNewsCategory" class="rc-filter-label">Filtrar cabeceras</label><select id="rcNewsCategory"><option value="all">Todas</option><option value="monthly">Meses del año</option><option value="special">Fechas especiales</option><option value="general">Generales</option></select></div>
     <p class="rc-gallery-note">Selecciona una imagen completa. Desplaza la galería para ver todas las opciones.</p>
@@ -551,12 +611,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <p id="rcNewsStatus" role="status" aria-live="polite"></p>
    </form>
   </div>
-  <aside class="card rc-editor-card rc-preview-card">
-   <h3 class="rc-editor-heading">Vista previa</h3>
+  <aside class="card rc-editor-card rc-preview-card" id="rcNewsPreviewPanel" aria-labelledby="rcNewsPreviewHeading">
+   <div class="rc-news-preview-head"><h3 class="rc-editor-heading" id="rcNewsPreviewHeading">Vista previa</h3><button type="button" class="btn" id="rcNewsHidePreview" aria-controls="rcNewsPreviewPanel" aria-label="Ocultar vista previa">Ocultar</button></div>
    <div class="rc-preview-tabs" role="group" aria-label="Canal de vista previa"><button type="button" id="rcPreviewApp" class="active">Portal del inversor</button><button type="button" id="rcPreviewEmail">Correo electrónico</button></div>
    <div id="rcNewsPreviewApp" class="rc-preview-app">
     <div class="rc-preview-kicker">RC CAPITAL · COMUNICADO DEL GESTOR</div>
-    <article class="rc-preview-message"><img id="rcPreviewHeader" hidden alt="Cabecera" /><h3 id="rcPreviewTitle">Título del comunicado</h3><p id="rcPreviewBody">Aquí aparecerá el texto de tu mensaje.</p><small id="rcPreviewDate"></small></article>
+    <article class="rc-preview-message"><img id="rcPreviewHeader" hidden alt="Cabecera" /><h3 id="rcPreviewTitle">Título del comunicado</h3><div class="rc-rendered-rich" id="rcPreviewBody">Aquí aparecerá el texto de tu mensaje.</div><small id="rcPreviewDate"></small></article>
    </div>
    <div id="rcNewsPreviewEmail" hidden><div class="rc-email-subject"><span>Asunto</span><strong id="rcPreviewSubject"></strong><span>De: MentoryCap | RC Capital</span></div><iframe id="rcNewsEmailFrame" title="Vista previa del correo" sandbox="" referrerpolicy="no-referrer"></iframe></div>
    <p class="rc-hint">Vista aproximada del correo: algunas aplicaciones pueden ocultar las imágenes o cambiar los estilos.</p>
@@ -2347,27 +2407,74 @@ const RC_NEWS_PORTAL='https://rccaccess.github.io/RCCapital/inversores.html';
 const RC_NEWS_KEYS=['none','general','reporte','mercados','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre','navidad','nuevo-ano','patrias','madre','semana-santa','aniversario'];
 function rcNewsEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function rcNewsHeader(key){return RC_NEWS_KEYS.includes(key)&&key!=='none'?RC_NEWS_ASSET+key:'';}
-function rcNewsEmail(title,body,key,isTest=false,date=''){
+// Versioned structured formatting: text is always escaped, tags/styles are generated from allowlists.
+function rcRichEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rcRichRender(body,doc){
+ const fallback=()=>rcRichEscape(body).replace(/\r?\n/g,'<br>');
+ if(!doc||doc.v!==1||!Array.isArray(doc.nodes))return fallback();
+ const allowed=new Set(['div','p','span','strong','em','u','s','ul','ol','li','br','blockquote']);
+ const gap=doc.spacing==='compact'?3:doc.spacing==='wide'?16:8;
+ const margin=[0,12,24].includes(doc.margin)?doc.margin:0;
+ let count=0,chars=0;
+ function walk(node,depth){
+  if(++count>2400||depth>22)throw Error('Formato demasiado complejo');
+  if(typeof node==='string'){chars+=node.length;if(chars>6000)throw Error('Texto demasiado largo');return rcRichEscape(node).replace(/\r?\n/g,'<br>');}
+  if(!node||typeof node!=='object'||!allowed.has(node.t)||!Array.isArray(node.c))throw Error('Formato no válido');
+  if(node.t==='br')return '<br>';
+  const css=[];const tag=node.t;
+  if(['div','p','blockquote'].includes(tag))css.push('margin:0 0 '+gap+'px 0');
+  if(['ul','ol'].includes(tag))css.push('margin:0 0 '+gap+'px 0','padding-left:24px');
+  if(tag==='li')css.push('margin:0 0 3px 0');
+  if(['left','center','right','justify'].includes(node.a))css.push('text-align:'+node.a);
+  if([1,2,3,4].includes(node.ind))css.push('padding-left:'+(node.ind*20)+'px');
+  if([12,14,16,18,20,24].includes(node.sz))css.push('font-size:'+node.sz+'px');
+  if(node.b===true)css.push('font-weight:700');if(node.i===true)css.push('font-style:italic');if(node.u===true)css.push('text-decoration:underline');
+  if(tag==='blockquote'){css.push('border:0');if(![1,2,3,4].includes(node.ind))css.push('padding-left:20px');}
+  const content=node.c.map(x=>walk(x,depth+1)).join('');
+  return '<'+tag+(css.length?' style="'+css.join(';')+'"':'')+'>'+content+'</'+tag+'>';
+ }
+ try{
+  const result=doc.nodes.map(n=>walk(n,0)).join('');
+  if(!result||!chars)return fallback();
+  return '<div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;padding-left:'+margin+'px;padding-right:'+margin+'px">'+result+'</div>';
+ }catch(_){return fallback();}
+}
+
+function rcNewsEmail(title,body,key,isTest=false,date='',rich=null){
  const image=rcNewsHeader(key);
- const safeTitle=rcNewsEscape(title),safeBody=rcNewsEscape(body).replace(/\r?\n/g,'<br>');
+ const safeTitle=rcNewsEscape(title),safeBody=rcRichRender(body,rich);
  return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#eef2f6;font-family:Arial,sans-serif;color:#172c40"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#eef2f6"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden"><tr><td style="background:#163a61;padding:20px;color:white;text-align:center"><table role="presentation" align="center" cellspacing="0" cellpadding="0"><tr><td style="padding-right:10px"><img src="'+RC_NEWS_ASSET+'mentorycap" alt="MentoryCap MC" width="52" height="52" style="display:block;border-radius:7px"></td><td style="font-size:21px;text-align:left;font-weight:bold;color:white">MentoryCap<div style="font-size:10px;letter-spacing:2px;margin-top:4px;color:#dfebf4">PARTNERS</div></td><td style="padding-left:16px"><img src="https://rccaccess.github.io/RCCapital/logo.png" alt="RC Capital" width="46" height="46" style="display:block;border-radius:7px;background:white;object-fit:contain"></td></tr></table><div style="font-size:12px;letter-spacing:3px;margin-top:12px">RC CAPITAL</div></td></tr>'+(image?'<tr><td><img src="'+image+'" alt="Cabecera del comunicado" width="600" style="display:block;width:100%;max-width:600px;height:auto"></td></tr>':'')+'<tr><td style="padding:26px 24px">'+(isTest?'<p style="margin:0 0 16px;padding:10px;background:#fff1d6;color:#684400;border-radius:6px;font-size:12px"><b>PRUEBA PRIVADA</b> · No se ha publicado ni enviado a inversores.</p>':'')+'<div style="font-size:11px;color:#23639e;font-weight:bold;letter-spacing:1px">COMUNICADO DEL GESTOR</div><h1 style="font-size:25px;line-height:1.3;margin:12px 0;color:#163a61;overflow-wrap:anywhere">'+safeTitle+'</h1><p style="margin:0 0 22px;color:#687888;font-size:12px">'+rcNewsEscape(date)+'</p><div style="font-size:15px;line-height:1.75;color:#35485b;overflow-wrap:anywhere;word-break:break-word">'+safeBody+'</div><p style="text-align:center;margin:28px 0 8px"><a href="'+RC_NEWS_PORTAL+'" style="display:inline-block;color:white;background:#23639e;border-radius:9px;padding:14px 22px;font-size:14px;font-weight:bold;text-decoration:none">Ir al portal del inversor →</a></p></td></tr><tr><td align="center" style="padding:20px;background:#f4f6f9;color:#61758a;font-size:12px;line-height:1.5">MentoryCap Partners · RC Capital<br>Comunicado para inversores</td></tr></table></td></tr></table></body></html>';
 }
 
 const RC_NEWS_CATALOG=[{"key": "general", "label": "Comunicado"}, {"key": "reporte", "label": "Informe mensual"}, {"key": "mercados", "label": "Perspectiva de mercado"}, {"key": "enero", "label": "Enero"}, {"key": "febrero", "label": "Febrero"}, {"key": "marzo", "label": "Marzo"}, {"key": "abril", "label": "Abril"}, {"key": "mayo", "label": "Mayo"}, {"key": "junio", "label": "Junio"}, {"key": "julio", "label": "Julio"}, {"key": "agosto", "label": "Agosto"}, {"key": "septiembre", "label": "Septiembre"}, {"key": "octubre", "label": "Octubre"}, {"key": "noviembre", "label": "Noviembre"}, {"key": "diciembre", "label": "Diciembre"}, {"key": "navidad", "label": "Felices fiestas"}, {"key": "nuevo-ano", "label": "Feliz Año Nuevo"}, {"key": "patrias", "label": "Fiestas patrias"}, {"key": "madre", "label": "Feliz Día de la Madre"}, {"key": "semana-santa", "label": "Semana Santa"}, {"key": "aniversario", "label": "Celebramos juntos"}];
 const rcN=id=>document.getElementById(id);
 const rcNewsDate=v=>new Date(v).toLocaleString('es-PA',{timeZone:'America/Panama',dateStyle:'medium',timeStyle:'short'})+' · Panamá';
-let rcNewsSelected='none',rcNewsMode='app',rcNewsRecipientRows=[],rcNewsRecipientSelected=new Set(),rcNewsRecipientReady=false,rcNewsBusyAdmin=false,rcNewsListBusy=false,rcNewsFocus='rcNewsBody',rcNewsTestId=null,rcNewsPreviewTimer;
+let rcNewsSelected='none',rcNewsMode='app',rcNewsRecipientRows=[],rcNewsRecipientSelected=new Set(),rcNewsRecipientReady=false,rcNewsBusyAdmin=false,rcNewsListBusy=false,rcNewsFocus='rcNewsRich',rcNewsTestId=null,rcNewsPreviewTimer;
 const rcNewsMonths=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const rcNewsGeneral=['general','reporte','mercados'];
 function rcNewsStatus(message,bad=false){const s=rcN('rcNewsStatus');s.textContent=message;s.style.color=bad?'#a52d2d':'#23639e';}
-function rcNewsDraft(){return {title:rcN('rcNewsTitle').value.trim(),body:rcN('rcNewsBody').value.trim(),key:rcNewsSelected};}
+function rcNewsDraft(){const body=rcRichSync().trim();let rich=null;try{rich=rcRichSerialize();}catch(_){}return {title:rcN('rcNewsTitle').value.trim(),body,key:rcNewsSelected,rich};}
 function rcRenderNewsPreview(){
- const {title,body,key}=rcNewsDraft(),date=rcNewsDate(new Date()),t=title||'Título del comunicado',b=body||'Aquí aparecerá el texto de tu mensaje.';
+ rcRichSync();
  rcN('rcNewsChars').textContent=rcN('rcNewsBody').value.length+' / 4000';
- rcN('rcPreviewTitle').textContent=t;rcN('rcPreviewBody').textContent=b;rcN('rcPreviewDate').textContent=date;
+ if(rcN('rcNewsPreviewPanel').hidden)return;
+ const {title,body,key,rich}=rcNewsDraft(),date=rcNewsDate(new Date()),t=title||'Título del comunicado',b=body||'Aquí aparecerá el texto de tu mensaje.';
+ rcN('rcPreviewTitle').textContent=t;rcN('rcPreviewBody').innerHTML=rcRichRender(b,body?rich:null);rcN('rcPreviewDate').textContent=date;
  const image=rcN('rcPreviewHeader'),url=rcNewsHeader(key);image.hidden=!url;if(url&&image.getAttribute('src')!==url)image.src=url;else if(!url)image.removeAttribute('src');
  rcN('rcPreviewSubject').textContent='RC Capital | '+t;
- if(rcNewsMode==='email'){clearTimeout(rcNewsPreviewTimer);rcNewsPreviewTimer=setTimeout(()=>{rcN('rcNewsEmailFrame').srcdoc=rcNewsEmail(t,b,key,false,date);},150);}
+ if(rcNewsMode==='email'){clearTimeout(rcNewsPreviewTimer);rcNewsPreviewTimer=setTimeout(()=>{rcN('rcNewsEmailFrame').srcdoc=rcNewsEmail(t,b,key,false,date,body?rich:null);},150);}
+}
+const rcNewsCompact=window.matchMedia('(max-width:1050px)');
+let rcNewsPreviewChosen=false;
+function rcSetNewsPreviewVisible(visible,from=null){
+ const panel=rcN('rcNewsPreviewPanel'),toggle=rcN('rcNewsTogglePreview');
+ panel.hidden=!visible;
+ rcN('rcNewsEditorGrid').classList.toggle('rc-preview-hidden',!visible);
+ toggle.setAttribute('aria-expanded',String(visible));
+ rcN('rcNewsToggleLabel').textContent=visible?'Ocultar vista previa':'Mostrar vista previa';
+ if(visible)rcRenderNewsPreview();else clearTimeout(rcNewsPreviewTimer);
+ if(from==='toggle'&&visible&&rcNewsCompact.matches)panel.scrollIntoView({block:'start'});
+ if(from==='panel'){toggle.focus({preventScroll:true});toggle.scrollIntoView({block:'nearest'});}
 }
 function rcSetNewsMode(mode){rcNewsMode=mode;rcN('rcNewsPreviewApp').hidden=mode!=='app';rcN('rcNewsPreviewEmail').hidden=mode!=='email';for(const [id,m] of [['rcPreviewApp','app'],['rcPreviewEmail','email']]){rcN(id).classList.toggle('active',mode===m);rcN(id).setAttribute('aria-pressed',String(mode===m));}rcRenderNewsPreview();}
 function rcRenderNewsGallery(){
@@ -2399,23 +2506,103 @@ async function rcLoadNews(){
  if(rcNewsListBusy)return;rcNewsListBusy=true;
  const list=rcN('rcNewsList'); if(!list.children.length)list.textContent='Cargando…';
  if(!rcNewsRecipientReady&&!rcN('rcNewsRefreshRecipients').disabled)rcLoadNewsRecipients();
- try{const [{data,error},{data:counts,error:countsError}]=await Promise.all([db.from('rc_announcements').select('id,title,body,published_at,is_published,header_key').order('published_at',{ascending:false}).limit(100),db.rpc('rc_news_mail_counts')]);if(error)throw error;
+ try{const [{data,error},{data:counts,error:countsError}]=await Promise.all([db.from('rc_announcements').select('id,title,body,published_at,is_published,header_key,body_rich').order('published_at',{ascending:false}).limit(100),db.rpc('rc_news_mail_counts')]);if(error)throw error;
  const byId=new Map();for(const c of counts||[]){if(!byId.has(c.announcement_id))byId.set(c.announcement_id,{});byId.get(c.announcement_id)[c.status]=Number(c.total);}
  list.replaceChildren();if(!data.length)list.textContent='Todavía no hay comunicados.';
  for(const r of data){const card=document.createElement('div');card.className='card rc-news-history-item';
- const h=document.createElement('h3');h.textContent=r.title;const body=document.createElement('p');body.textContent=r.body;const date=document.createElement('small');date.textContent=rcNewsDate(r.published_at)+' · '+(r.is_published?'Publicado':'Retirado');
+ const h=document.createElement('h3');h.textContent=r.title;const body=document.createElement('div');body.className='rc-rendered-rich';body.innerHTML=rcRichRender(r.body,r.body_rich);const date=document.createElement('small');date.textContent=rcNewsDate(r.published_at)+' · '+(r.is_published?'Publicado':'Retirado');
  const url=rcNewsHeader(r.header_key);if(url){const img=document.createElement('img');img.src=url;img.alt='Cabecera del comunicado';img.loading='lazy';card.append(img);}card.append(h,body,date);
  const m=document.createElement('div');m.className='rc-news-metrics';const c=byId.get(r.id)||{};const n=Object.values(c).reduce((a,b)=>a+b,0);
  for(const text of countsError?['Estado de correo no disponible']:n?['Destinatarios: '+n,'Enviados: '+(c.sent||0),'En cola: '+((c.pending||0)+(c.sending||0)),'Fallidos/reintento: '+(c.failed||0),'Por verificar: '+(c.uncertain||0),'Cancelados: '+(c.cancelled||0)]:['Sin correo asociado']){const badge=document.createElement('span');badge.textContent=text;m.append(badge);}card.append(m);
  const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.textContent=r.is_published?'Retirar comunicado':'Volver a publicar';btn.onclick=async()=>{if(!confirm(r.is_published?'¿Retirar del portal? Los correos ya enviados no se pueden recuperar.':'¿Volver a publicar solo en el portal? No se reenviarán correos.'))return;btn.disabled=true;try{const {error}=await db.from('rc_announcements').update({is_published:!r.is_published}).eq('id',r.id).select('id').single();if(error)throw error;await rcLoadNews();}catch(e){rcNewsStatus(e.message,true);btn.disabled=false;}};card.append(btn);list.append(card);}
  }catch(e){list.textContent='No se pudieron cargar los comunicados: '+e.message;}finally{rcNewsListBusy=false;}
 }
-for(const id of ['rcNewsTitle','rcNewsBody']){rcN(id).addEventListener('input',rcRenderNewsPreview);rcN(id).addEventListener('focus',()=>{rcNewsFocus=id;});}
-for(const emoji of ['📈','📊','📉','📅','💼','💡','📣','✅','⚠️','🤝','🎯','🚀','✨','🎉','🎄','🎆','🇵🇦','❤️','🙏','💙']){const b=document.createElement('button');b.type='button';b.textContent=emoji;b.setAttribute('aria-label','Insertar '+emoji);b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{const t=rcN(rcNewsFocus);const start=t.selectionStart??t.value.length,end=t.selectionEnd??start;if(t.value.length-(end-start)+emoji.length>t.maxLength)return;t.setRangeText(emoji,start,end,'end');t.focus();rcRenderNewsPreview();});rcN('rcNewsEmoji').append(b);}
+const rcRichEditor=rcN('rcNewsRich');
+let rcRichSelection=null,rcRichSpacing='normal',rcRichMargin=0;
+const rcRichTags={DIV:'div',P:'p',SPAN:'span',FONT:'span',B:'strong',STRONG:'strong',I:'em',EM:'em',U:'u',S:'s',STRIKE:'s',UL:'ul',OL:'ol',LI:'li',BR:'br',BLOCKQUOTE:'blockquote'};
+function rcRichCapture(){
+ const sel=window.getSelection();
+ if(sel?.rangeCount&&rcRichEditor.contains(sel.anchorNode)&&rcRichEditor.contains(sel.focusNode))rcRichSelection=sel.getRangeAt(0).cloneRange();
+}
+function rcRichRestore(){
+ rcRichEditor.focus({preventScroll:true});
+ const sel=window.getSelection();if(!sel)return;
+ if(rcRichSelection&&rcRichEditor.contains(rcRichSelection.commonAncestorContainer)){sel.removeAllRanges();sel.addRange(rcRichSelection);}
+ else{const r=document.createRange();r.selectNodeContents(rcRichEditor);r.collapse(false);sel.removeAllRanges();sel.addRange(r);}
+}
+function rcRichSerialize(){
+ let nodes=0;
+ function read(n,depth){
+  if(++nodes>2400||depth>22)throw Error('Formato demasiado complejo');
+  if(n.nodeType===3)return [n.nodeValue||''];
+  if(n.nodeType!==1)return [];
+  const t=rcRichTags[n.tagName];
+  if(['SCRIPT','STYLE','IFRAME','OBJECT','IMG','SVG','VIDEO','AUDIO','META','LINK','INPUT','BUTTON'].includes(n.tagName))return [];
+  const c=Array.from(n.childNodes).flatMap(x=>read(x,depth+1));
+  if(!t)return c;
+  const r={t,c};
+  const a=n.style.textAlign||n.getAttribute('align');if(['left','center','right','justify'].includes(a))r.a=a;
+  const ind=parseFloat(n.style.marginLeft||n.style.paddingLeft);if(Number.isFinite(ind)&&ind>0)r.ind=Math.min(4,Math.max(1,Math.round(ind/20)));
+  const fontSizes={'1':12,'2':12,'3':14,'4':16,'5':18,'6':20,'7':24};
+  const fontCss={'x-small':12,'small':12,'medium':14,'large':16,'x-large':18,'xx-large':20,'xxx-large':24};
+  const raw=n.style.fontSize;
+  let sz=fontSizes[n.getAttribute('size')]||fontCss[raw];
+  if(!sz&&raw){const v=parseFloat(raw);if(Number.isFinite(v))sz=[12,14,16,18,20,24].reduce((a,b)=>Math.abs(a-v)<=Math.abs(b-v)?a:b);}
+  if(sz)r.sz=sz;
+  if(n.style.fontWeight==='bold'||Number(n.style.fontWeight)>=600)r.b=true;
+  if(n.style.fontStyle==='italic')r.i=true;
+  if((n.style.textDecorationLine||n.style.textDecoration).includes('underline'))r.u=true;
+  return [r];
+ }
+ return {v:1,spacing:rcRichSpacing,margin:rcRichMargin,nodes:Array.from(rcRichEditor.childNodes).flatMap(n=>read(n,0))};
+}
+function rcRichSync(){
+ const body=String(rcRichEditor.innerText||'').replace(/\u00a0/g,' ').replace(/\r\n/g,'\n');
+ rcN('rcNewsBody').value=body;return body;
+}
+function rcRichValidate(){
+ const body=rcRichSync();
+ if(!body.trim()){rcNewsStatus('Escribe un mensaje antes de continuar.',true);rcRichEditor.focus();return false;}
+ if(body.length>4000){rcNewsStatus('El mensaje supera 4000 caracteres.',true);rcRichEditor.focus();return false;}
+ try{const r=rcRichSerialize();if(new TextEncoder().encode(JSON.stringify(r)).length>60000)throw Error('Reduce un poco el formato del mensaje.');}
+ catch(e){rcNewsStatus(e.message,true);return false;}
+ return true;
+}
+function rcRichRefresh(){
+ rcRichSync();rcRichCapture();rcRenderNewsPreview();
+ for(const b of rcN('rcRichTools').querySelectorAll('[data-command]')){
+  if(['bold','italic','underline','strikeThrough','insertUnorderedList','insertOrderedList','justifyLeft','justifyCenter','justifyRight','justifyFull'].includes(b.dataset.command)){
+   try{b.setAttribute('aria-pressed',String(document.queryCommandState(b.dataset.command)));}catch(_){}
+  }
+ }
+}
+function rcRichCommand(command,value=null){rcRichRestore();try{document.execCommand(command,false,value);}catch(_){rcNewsStatus('Tu navegador no permite aplicar este formato.',true);}rcRichRefresh();}
+function rcRichClear(){rcRichEditor.replaceChildren();rcRichSelection=null;rcRichSpacing='normal';rcRichMargin=0;rcN('rcRichSpacing').value='normal';rcN('rcRichMargin').value='0';rcN('rcRichSize').value='3';rcRichEditor.style.paddingInline='12px';rcRichEditor.style.setProperty('--rc-rich-gap','8px');rcRichSync();}
+rcRichEditor.addEventListener('input',rcRichRefresh);
+rcRichEditor.addEventListener('focus',()=>{rcNewsFocus='rcNewsRich';rcRichCapture();});
+document.addEventListener('selectionchange',()=>{rcRichCapture();if(document.activeElement===rcRichEditor)for(const b of rcN('rcRichTools').querySelectorAll('[aria-pressed]')){try{b.setAttribute('aria-pressed',String(document.queryCommandState(b.dataset.command)));}catch(_){}}});
+for(const b of rcN('rcRichTools').querySelectorAll('button[data-command]')){
+ b.addEventListener('mousedown',e=>e.preventDefault());
+ b.addEventListener('click',()=>rcRichCommand(b.dataset.command,b.dataset.value||null));
+}
+rcN('rcRichSize').addEventListener('change',e=>rcRichCommand('fontSize',e.target.value));
+rcN('rcRichSpacing').addEventListener('change',e=>{rcRichSpacing=e.target.value;rcRichEditor.style.setProperty('--rc-rich-gap',({compact:3,normal:8,wide:16}[rcRichSpacing]||8)+'px');rcRenderNewsPreview();});
+rcN('rcRichMargin').addEventListener('change',e=>{rcRichMargin=Number(e.target.value);rcRichEditor.style.paddingInline=(12+rcRichMargin)+'px';rcRenderNewsPreview();});
+// Paste and drag/drop are plain text on purpose; never insert untrusted HTML.
+rcRichEditor.addEventListener('paste',e=>{e.preventDefault();const s=e.clipboardData?.getData('text/plain')||'';document.execCommand('insertText',false,s);rcRichRefresh();});
+rcRichEditor.addEventListener('drop',e=>e.preventDefault());
+
+rcN('rcNewsTitle').addEventListener('input',rcRenderNewsPreview);rcN('rcNewsTitle').addEventListener('focus',()=>{rcNewsFocus='rcNewsTitle';});
+for(const emoji of ['📈','📊','📉','📅','💼','💡','📣','✅','⚠️','🤝','🎯','🚀','✨','🎉','🎄','🎆','🇵🇦','❤️','🙏','💙']){const b=document.createElement('button');b.type='button';b.textContent=emoji;b.setAttribute('aria-label','Insertar '+emoji);b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{if(rcNewsFocus==='rcNewsRich'){rcRichCommand('insertText',emoji);return;}const t=rcN('rcNewsTitle');const start=t.selectionStart??t.value.length,end=t.selectionEnd??start;if(t.value.length-(end-start)+emoji.length>t.maxLength)return;t.setRangeText(emoji,start,end,'end');t.focus();rcRenderNewsPreview();});rcN('rcNewsEmoji').append(b);}
 rcN('rcNewsCategory').addEventListener('change',rcRenderNewsGallery);rcN('rcPreviewApp').addEventListener('click',()=>rcSetNewsMode('app'));rcN('rcPreviewEmail').addEventListener('click',()=>rcSetNewsMode('email'));
 rcN('rcNewsNotify').addEventListener('change',()=>{rcN('rcNewsRecipientBox').hidden=!rcN('rcNewsNotify').checked;});rcN('rcNewsRefreshRecipients').addEventListener('click',rcLoadNewsRecipients);rcN('rcNewsRefreshHistory').addEventListener('click',()=>{rcLoadNews();rcCheckNewsTest();});
-rcN('rcNewsTest').addEventListener('click',async()=>{if(rcNewsBusyAdmin||!rcN('rcNewsForm').reportValidity())return;const d=rcNewsDraft();if(!d.title||!d.body)return;if(rcNewsTestId){rcNewsTestStatus('Ya hay una prueba pendiente de confirmación.');return;}if(!confirm('¿Enviar una prueba privada únicamente a mentorycap@gmail.com? No se publicará el comunicado.'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_test_news_mail',{p_title:d.title,p_body:d.body,p_header:d.key});if(error)throw error;rcNewsTestId=data;rcNewsTestStatus('Prueba en cola. El envío suele comenzar en el próximo minuto.');}catch(e){rcNewsTestStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
-rcN('rcNewsForm').addEventListener('submit',async e=>{e.preventDefault();if(rcNewsBusyAdmin)return;const d=rcNewsDraft(),notify=rcN('rcNewsNotify').checked;if(!d.title||!d.body)return;if(notify&&!rcNewsRecipientReady){rcNewsStatus('Actualiza primero la lista de destinatarios.',true);return;}const ids=notify?[...rcNewsRecipientSelected]:[];if(notify&&!ids.length){rcNewsStatus('Selecciona destinatarios o desactiva el envío de correo.',true);return;}if(!confirm('¿Publicar para todos los inversores en el portal'+(ids.length?' y enviar '+ids.length+' correos individuales':' sin enviar correo')+'?'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_publish_news',{p_title:d.title,p_body:d.body,p_header:d.key,p_recipients:ids});if(error)throw error;rcN('rcNewsTitle').value='';rcN('rcNewsBody').value='';rcNewsSelected='none';rcN('rcNewsHeaderLabel').textContent='Sin cabecera seleccionada.';rcRenderNewsGallery();rcRenderNewsPreview();rcNewsStatus('Comunicado publicado. '+(data.queued?data.queued+' correos añadidos a la cola.':'No se enviaron correos.'));await rcLoadNews();}catch(e){rcNewsStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
+rcN('rcNewsTest').addEventListener('click',async()=>{if(rcNewsBusyAdmin||!rcN('rcNewsForm').reportValidity()||!rcRichValidate())return;const d=rcNewsDraft();if(!d.title||!d.body)return;if(rcNewsTestId){rcNewsTestStatus('Ya hay una prueba pendiente de confirmación.');return;}if(!confirm('¿Enviar una prueba privada únicamente a mentorycap@gmail.com? No se publicará el comunicado.'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_test_news_mail_rich',{p_title:d.title,p_body:d.body,p_header:d.key,p_rich:d.rich});if(error)throw error;rcNewsTestId=data;rcNewsTestStatus('Prueba en cola. El envío suele comenzar en el próximo minuto.');}catch(e){rcNewsTestStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
+rcN('rcNewsForm').addEventListener('submit',async e=>{e.preventDefault();if(rcNewsBusyAdmin||!rcRichValidate())return;const d=rcNewsDraft(),notify=rcN('rcNewsNotify').checked;if(!d.title||!d.body)return;if(notify&&!rcNewsRecipientReady){rcNewsStatus('Actualiza primero la lista de destinatarios.',true);return;}const ids=notify?[...rcNewsRecipientSelected]:[];if(notify&&!ids.length){rcNewsStatus('Selecciona destinatarios o desactiva el envío de correo.',true);return;}if(!confirm('¿Publicar para todos los inversores en el portal'+(ids.length?' y enviar '+ids.length+' correos individuales':' sin enviar correo')+'?'))return;rcNewsSetBusy(true);try{const {data,error}=await db.rpc('rc_publish_news_rich',{p_title:d.title,p_body:d.body,p_header:d.key,p_recipients:ids,p_rich:d.rich});if(error)throw error;rcN('rcNewsTitle').value='';rcRichClear();rcNewsSelected='none';rcN('rcNewsHeaderLabel').textContent='Sin cabecera seleccionada.';rcRenderNewsGallery();rcRenderNewsPreview();rcNewsStatus('Comunicado publicado. '+(data.queued?data.queued+' correos añadidos a la cola.':'No se enviaron correos.'));await rcLoadNews();}catch(e){rcNewsStatus('Error: '+e.message,true);}finally{rcNewsSetBusy(false);}});
+rcN('rcNewsTogglePreview').addEventListener('click',()=>{rcNewsPreviewChosen=true;rcSetNewsPreviewVisible(rcN('rcNewsPreviewPanel').hidden,'toggle');});
+rcN('rcNewsHidePreview').addEventListener('click',()=>{rcNewsPreviewChosen=true;rcSetNewsPreviewVisible(false,'panel');});
+const rcNewsAdaptPreview=()=>{if(!rcNewsPreviewChosen)rcSetNewsPreviewVisible(!rcNewsCompact.matches);};
+if(rcNewsCompact.addEventListener)rcNewsCompact.addEventListener('change',rcNewsAdaptPreview);else if(rcNewsCompact.addListener)rcNewsCompact.addListener(rcNewsAdaptPreview);
+rcNewsAdaptPreview();
 rcRenderNewsGallery();rcSetNewsMode('app');
 setInterval(()=>{if(!document.hidden&&rcN('appScreen').style.display==='block'&&rcN('page-comunicados').classList.contains('active')){rcLoadNews();rcCheckNewsTest();}},30000);
 
